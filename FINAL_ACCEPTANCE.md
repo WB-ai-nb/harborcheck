@@ -1,6 +1,6 @@
 # HarborCheck 最终验收说明
 
-日期：2026-08-18
+日期：2026-08-19
 
 ## 目标提交链接
 
@@ -24,6 +24,7 @@ Mooncakes 登录账号显示为 `NBB2006`，因此 `moon.mod` 的包名必须是
 - 本地包名：`NBB2006/docproof-harbor`
 - 目标仓库地址：`https://github.com/JM-ai-nb/harborcheck.git`
 - 本地测试结果：`Total tests: 22, passed: 22, failed: 0.`
+- GitHub Actions CI：默认分支最新工作流已通过
 - Mooncakes 发布结果：`moon publish` 返回 `Server status: 200 OK`
 - Mooncakes manifest 状态：`has_package=true`，`build_status=success`
 - 根目录许可证：`LICENSE`，MIT
@@ -51,14 +52,16 @@ moon run cmd/main
 - MoonBit 作为主要实现语言，根目录为有效 MoonBit 项目。
 - `moon check --deny-warn`、`moon build`、`moon test --deny-warn`、`moon fmt --check`、`moon info` 均已通过。
 - `moon run examples/basic` 和 `moon run cmd/main` 均可运行。
+- 公开 GitHub 仓库 `https://github.com/JM-ai-nb/harborcheck` 可访问，默认分支 `main` 已同步最终提交。
+- GitHub Actions CI 已在默认分支最新提交上运行成功。
 - 已使用 Mooncakes 账号 `NBB2006` 发布 `NBB2006/docproof-harbor`，服务端返回 `200 OK`。
 - 申报书、README、测试记录、设计说明、Issue 记录、更新日志、发布检查清单和许可证文件已在仓库内保留。
 
-## 验收前仍需确认
+## 线上验证结果
 
-- 确认公开 GitHub 仓库 `https://github.com/JM-ai-nb/harborcheck` 可以访问。
-- 推送当前本地 `main` 分支的最终提交到 `https://github.com/JM-ai-nb/harborcheck.git`。
-- 等 GitHub Actions CI 在 `JM-ai-nb/harborcheck` 下针对最终提交运行成功。
-- 发布后确认 `https://mooncakes.io/docs/NBB2006/docproof-harbor` 和 manifest 可以访问，且 manifest 保持 `has_package=true`、`build_status=success`。
+- GitHub 仓库：<https://github.com/JM-ai-nb/harborcheck>
+- GitHub Actions：<https://github.com/JM-ai-nb/harborcheck/actions>
+- Mooncakes 文档：<https://mooncakes.io/docs/NBB2006/docproof-harbor>
+- Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/NBB2006/docproof-harbor>
 
-当前本机已经通过 `moon login` 保存 Mooncakes 凭据；`moon publish` 已完成，后续以 manifest 和 docs 页面实际访问结果为准。
+当前本机已经通过 `moon login` 保存 Mooncakes 凭据；`moon publish` 已完成，manifest 当前为 `has_package=true`、`build_status=success`。

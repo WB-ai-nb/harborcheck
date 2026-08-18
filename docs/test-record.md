@@ -34,6 +34,8 @@ Result:
 - `moon publish --dry-run`: server returned `202 Accepted` and reported dry run completed for `NBB2006/docproof-harbor` version `0.1.2`.
 - `moon publish`: server returned `200 OK`.
 - Mooncakes manifest: `https://mooncakes.io/api/v0/manifest/NBB2006/docproof-harbor`, `has_package=true`, `build_status=success`.
+- GitHub repository default branch: `main`.
+- GitHub Actions: `https://github.com/JM-ai-nb/harborcheck/actions`, latest default-branch run verified as `success`.
 
 ## 2026-08-17 Local Verification
 
