@@ -1,0 +1,5 @@
+import {
+  "WVYT-ai-nb/harborcheck" @harborcheck,
+}
+
+pkgtype(kind: "executable")
