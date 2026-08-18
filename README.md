@@ -150,3 +150,4 @@ https://mooncakes.io/api/v0/manifest/EJJ-ai-nb/harborcheck
 - `docs/issues.md`：Issue 记录；
 - `docs/test-record.md`：测试记录；
 - `docs/release-checklist.md`：发布检查清单。
+- `FINAL_ACCEPTANCE.md`：最终验收链接、Dashboard 账号说明和验收证据。
