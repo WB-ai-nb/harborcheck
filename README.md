@@ -18,10 +18,10 @@ HarborCheck 现在主打两个能力：
 ## 安装方式
 
 ```bash
-moon add NBB2006/docproof-harbor
+moon add WB-ai-nb/docproof-harbor
 ```
 
-Mooncakes 包名：`NBB2006/docproof-harbor`
+Mooncakes 包名：`WB-ai-nb/docproof-harbor`
 
 ## 最小使用示例
 
@@ -136,8 +136,8 @@ moon publish
 发布后检查：
 
 ```text
-https://mooncakes.io/docs/NBB2006/docproof-harbor
-https://mooncakes.io/api/v0/manifest/NBB2006/docproof-harbor
+https://mooncakes.io/docs/WB-ai-nb/docproof-harbor
+https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor
 ```
 
 ## 维护资料

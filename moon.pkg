@@ -1,5 +1,5 @@
 import {
-  "NBB2006/docproof-harbor" @harborcheck,
+  "WB-ai-nb/docproof-harbor" @harborcheck,
   "moonbitlang/core/test",
 } for "test"
 

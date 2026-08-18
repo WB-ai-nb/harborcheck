@@ -53,7 +53,7 @@ test "partial snapshot is almost ready but not publishable" {
     commit_count=5,
     repository_public=true,
     mooncakes_published=false,
-    mooncakes_owner="NBB2006",
+    mooncakes_owner="WB-ai-nb",
     mooncakes_package="docproof-harbor",
   )
   let report = @harborcheck.audit(snapshot)
@@ -65,15 +65,15 @@ test "partial snapshot is almost ready but not publishable" {
 ///|
 test "manifest parser exposes Mooncakes identity" {
   let manifest_text =
-    #|name = "NBB2006/docproof-harbor"
+    #|name = "WB-ai-nb/docproof-harbor"
     #|version = "0.1.0"
     #|readme = "README.md"
-    #|repository = "https://github.com/JM-ai-nb/harborcheck.git"
+    #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
     #|license = "MIT"
     #|description = "MoonBit-native README example verifier"
     #|
   let manifest = @harborcheck.parse_manifest(manifest_text)
-  @test.assert_eq(manifest.owner, "NBB2006")
+  @test.assert_eq(manifest.owner, "WB-ai-nb")
   @test.assert_eq(manifest.package_name, "docproof-harbor")
   @test.assert_eq(manifest.has_semver, true)
   @test.assert_eq(manifest.has_valid_name, true)
@@ -154,16 +154,16 @@ test "rule catalog exposes every audit rule" {
 test "snapshot bundle parser builds an auditable snapshot" {
   let bundle =
     #|--- file: moon.mod
-    #|name = "NBB2006/docproof-harbor"
+    #|name = "WB-ai-nb/docproof-harbor"
     #|version = "0.1.0"
     #|readme = "README.md"
-    #|repository = "https://github.com/JM-ai-nb/harborcheck.git"
+    #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
     #|license = "MIT"
     #|description = "MoonBit-native README example verifier and provenance proof toolkit"
     #|--- file: README.md
     #|# HarborCheck
     #|解决 MoonBit package release review problem.
-    #|安装 moon add NBB2006/docproof-harbor.
+    #|安装 moon add WB-ai-nb/docproof-harbor.
     #|使用 moon run examples/basic.
     #|API audit.
     #|支持范围 package audit.

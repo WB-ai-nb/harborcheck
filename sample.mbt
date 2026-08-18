@@ -3,10 +3,10 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
   ProjectSnapshot(
     name="HarborCheck",
     moon_mod=(
-      #|name = "NBB2006/docproof-harbor"
+      #|name = "WB-ai-nb/docproof-harbor"
       #|version = "0.1.2"
       #|readme = "README.md"
-      #|repository = "https://github.com/JM-ai-nb/harborcheck.git"
+      #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
       #|license = "MIT"
       #|description = "MoonBit-native README example verifier and open-source provenance proof toolkit"
       #|
@@ -18,7 +18,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       #|
       #|## Installation
       #|
-      #|moon add NBB2006/docproof-harbor
+      #|moon add WB-ai-nb/docproof-harbor
       #|
       #|## Usage
       #|
@@ -89,7 +89,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     commit_count=10,
     repository_public=true,
     mooncakes_published=true,
-    mooncakes_owner="NBB2006",
+    mooncakes_owner="WB-ai-nb",
     mooncakes_package="docproof-harbor",
   )
 }

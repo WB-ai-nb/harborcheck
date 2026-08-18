@@ -29,13 +29,13 @@ Result:
 - `moon test --deny-warn`: 22 tests passed, 0 failed.
 - `moon fmt --check`: passed.
 - `moon info`: passed and generated `pkg.generated.mbti` API interface files.
-- `examples/basic`: printed audit report `100/100 ready`, package `NBB2006/docproof-harbor`, and doc proof `ready`.
-- `cmd/main`: printed `HarborCheck ready 100/100`, package `NBB2006/docproof-harbor`, and `doc-proof=ready`.
-- `moon publish --dry-run`: server returned `202 Accepted` and reported dry run completed for `NBB2006/docproof-harbor` version `0.1.2`.
+- `examples/basic`: printed audit report `100/100 ready`, package `WB-ai-nb/docproof-harbor`, and doc proof `ready`.
+- `cmd/main`: printed `HarborCheck ready 100/100`, package `WB-ai-nb/docproof-harbor`, and `doc-proof=ready`.
+- `moon publish --dry-run`: server returned `202 Accepted` and reported dry run completed for `WB-ai-nb/docproof-harbor` version `0.1.2`.
 - `moon publish`: server returned `200 OK`.
-- Mooncakes manifest: `https://mooncakes.io/api/v0/manifest/NBB2006/docproof-harbor`, `has_package=true`, `build_status=success`.
+- Mooncakes manifest: `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor`, `has_package=true`, `build_status=success`.
 - GitHub repository default branch: `main`.
-- GitHub Actions: `https://github.com/JM-ai-nb/harborcheck/actions`, latest default-branch run verified as `success`.
+- GitHub Actions: `https://github.com/WB-ai-nb/harborcheck/actions`, latest default-branch run verified as `success`.
 
 ## 2026-08-17 Local Verification
 

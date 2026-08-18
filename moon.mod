@@ -9,13 +9,13 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "NBB2006/docproof-harbor"
+name = "WB-ai-nb/docproof-harbor"
 
 version = "0.1.2"
 
 readme = "README.md"
 
-repository = "https://github.com/JM-ai-nb/harborcheck.git"
+repository = "https://github.com/WB-ai-nb/harborcheck.git"
 
 license = "MIT"
 

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "NBB2006/docproof-harbor"
+package "WB-ai-nb/docproof-harbor"
 
 import {
   "moonbitlang/core/debug",
