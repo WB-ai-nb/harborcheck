@@ -3,10 +3,10 @@
 ## 基本信息
 
 - 项目名称：HarborCheck：MoonBit README 示例验证与开源来源证明工具包
-- 参赛者：张雨晴
-- 联系方式：18055754016 / 2327797191@qq.com
-- GitHub 仓库链接：https://github.com/EJJ-ai-nb/harborcheck
-- Mooncakes 包名：EJJ-ai-nb/harborcheck
+- 参赛者：周丽
+- 联系方式：15256912424 / 2269318371@qq.com
+- GitHub 仓库链接：https://github.com/JM-ai-nb/harborcheck
+- Mooncakes 包名：JM-ai-nb/harborcheck
 - 项目方向：MoonBit 原生文档验证工具 / 示例可复现检查 / 开源合规来源证明
 - 是否为移植项目：否，原创 MoonBit 开源项目
 - 开源许可证：MIT

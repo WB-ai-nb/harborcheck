@@ -7,7 +7,7 @@ Date: 2026-08-17
 Checked `https://mooncakes.io/api/v0/modules`.
 
 - Exact `harborcheck` match before first publication: 0.
-- Exact package name `EJJ-ai-nb/harborcheck` before first publication: 0.
+- Exact package name `JM-ai-nb/harborcheck` before first publication: 0.
 
 Closest keyword groups found in Mooncakes:
 
@@ -33,4 +33,4 @@ This keeps HarborCheck complementary to packages that automate releases or inspe
 
 ## Naming Decision
 
-The name `HarborCheck` is retained because the package is already published under `EJJ-ai-nb/harborcheck`, but the meaning is narrowed: checking whether the materials entering a MoonBit project harbor have reproducible examples and clear provenance.
+The name `HarborCheck` is retained for the `JM-ai-nb/harborcheck` submission, but the meaning is narrowed: checking whether the materials entering a MoonBit project harbor have reproducible examples and clear provenance.

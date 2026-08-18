@@ -9,13 +9,13 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "EJJ-ai-nb/harborcheck"
+name = "JM-ai-nb/harborcheck"
 
 version = "0.1.2"
 
 readme = "README.md"
 
-repository = "https://github.com/EJJ-ai-nb/harborcheck.git"
+repository = "https://github.com/JM-ai-nb/harborcheck.git"
 
 license = "MIT"
 

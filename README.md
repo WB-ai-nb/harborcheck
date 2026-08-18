@@ -18,10 +18,10 @@ HarborCheck 现在主打两个能力：
 ## 安装方式
 
 ```bash
-moon add EJJ-ai-nb/harborcheck
+moon add JM-ai-nb/harborcheck
 ```
 
-Mooncakes 包名：`EJJ-ai-nb/harborcheck`
+Mooncakes 包名：`JM-ai-nb/harborcheck`
 
 ## 最小使用示例
 
@@ -136,8 +136,8 @@ moon publish
 发布后检查：
 
 ```text
-https://mooncakes.io/docs/EJJ-ai-nb/harborcheck
-https://mooncakes.io/api/v0/manifest/EJJ-ai-nb/harborcheck
+https://mooncakes.io/docs/JM-ai-nb/harborcheck
+https://mooncakes.io/api/v0/manifest/JM-ai-nb/harborcheck
 ```
 
 ## 维护资料

@@ -2,28 +2,25 @@
 
 日期：2026-08-17
 
-## 正式提交链接
+## 目标提交链接
 
-- GitHub 仓库：<https://github.com/EJJ-ai-nb/harborcheck>
-- Mooncakes 包：<https://mooncakes.io/docs/EJJ-ai-nb/harborcheck>
-- Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/EJJ-ai-nb/harborcheck>
-- 最新 CI：<https://github.com/EJJ-ai-nb/harborcheck/actions>
+- GitHub 仓库：<https://github.com/JM-ai-nb/harborcheck>
+- Mooncakes 包：<https://mooncakes.io/docs/JM-ai-nb/harborcheck>
+- Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/JM-ai-nb/harborcheck>
+- 最新 CI：<https://github.com/JM-ai-nb/harborcheck/actions>
 
-## 为什么 GitHub Dashboard 里看不到
+## 为什么 GitHub Dashboard 里还没有
 
-GitHub Dashboard 只显示当前登录账号自己的仓库。当前浏览器登录的账号如果是 `JM-ai-nb`，而项目仓库位于 `EJJ-ai-nb/harborcheck`，Dashboard 左侧就会显示 “Create your first project”，看起来像没有仓库。
+GitHub Dashboard 只显示当前登录账号自己的仓库。当前浏览器登录账号是 `JM-ai-nb`，如果 Dashboard 仍显示 “Create your first project”，说明 `JM-ai-nb/harborcheck` 这个公开仓库还没有在该账号下创建，或本地代码还没有推送上去。
 
-这不代表仓库不存在。正式提交和验收时应使用上面的直接仓库链接：<https://github.com/EJJ-ai-nb/harborcheck>。
+本地项目已经统一为 `JM-ai-nb/harborcheck`。下一步需要在 GitHub 网页或 GitHub Desktop 中创建同名公开仓库，然后把当前本地 `main` 分支推送到该仓库。
 
-如果希望 Dashboard 里也显示该仓库，需要登录拥有 `EJJ-ai-nb/harborcheck` 的 GitHub 账号，或把当前账号加入该仓库协作者。不要直接新建一个空的 `JM-ai-nb/harborcheck` 替代提交，否则 moon.mod、README、Mooncakes 包名和发布记录都需要重新同步。
+创建仓库时不要添加 README、LICENSE 或 `.gitignore`，避免和本地已有文件冲突。
 
-## 验收证据
+## 当前本地证据
 
-- 仓库公开可访问：`https://github.com/EJJ-ai-nb/harborcheck`
-- 远程默认分支：`main`
-- Mooncakes 已发布：`EJJ-ai-nb/harborcheck`，版本 `0.1.2`
-- Mooncakes 构建状态：`success`
-- GitHub Actions CI：最近一次 `main` push 运行成功
+- 本地包名：`JM-ai-nb/harborcheck`
+- 本地仓库地址配置：`https://github.com/JM-ai-nb/harborcheck.git`
 - 本地测试结果：`Total tests: 22, passed: 22, failed: 0.`
 - 根目录许可证：`LICENSE`，MIT
 - 申报书：`SUBMISSION.md`
@@ -45,4 +42,12 @@ moon run examples/basic
 moon run cmd/main
 ```
 
-当前本机未登录 Mooncakes，因此 `moon publish --dry-run` 会提示缺少 `C:\Users\11619\.moon\credentials.json`。这只影响后续发布新版本；当前 `0.1.2` 已经在线发布成功。
+## 验收前必须完成
+
+- 在 `JM-ai-nb` 下创建公开 GitHub 仓库 `harborcheck`。
+- 推送当前本地 `main` 分支到 `https://github.com/JM-ai-nb/harborcheck.git`。
+- 等 GitHub Actions CI 在 `JM-ai-nb/harborcheck` 下运行成功。
+- 执行 `moon login`，然后运行 `moon publish --dry-run` 和 `moon publish`，发布 `JM-ai-nb/harborcheck` 到 mooncakes.io。
+- 发布后确认 `https://mooncakes.io/docs/JM-ai-nb/harborcheck` 和 manifest 可以访问。
+
+当前本机未登录 Mooncakes，因此 `moon publish --dry-run` 会提示缺少 `C:\Users\11619\.moon\credentials.json`。这不是代码问题，但在最终验收前必须用参赛者账号登录并完成发布。

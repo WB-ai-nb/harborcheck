@@ -1,5 +1,5 @@
 import {
-  "EJJ-ai-nb/harborcheck",
+  "JM-ai-nb/harborcheck",
 }
 
 pkgtype(kind: "executable")
