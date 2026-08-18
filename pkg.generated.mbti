@@ -1,0 +1,202 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "NBB2006/docproof-harbor"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn audit(ProjectSnapshot) -> AuditReport
+
+pub fn audit_json(ProjectSnapshot) -> String
+
+pub fn audit_markdown(ProjectSnapshot) -> String
+
+pub fn catalog_size() -> Int
+
+pub fn doc_proof(String, Array[SourceEvidence]) -> DocProofReport
+
+pub fn doc_proof_markdown(String, Array[SourceEvidence]) -> String
+
+pub fn example_snapshot() -> ProjectSnapshot
+
+pub fn extract_doc_snippets(String) -> Array[DocSnippet]
+
+pub fn find_rule(String) -> RuleSpec?
+
+pub fn harborcheck_example_snapshot() -> ProjectSnapshot
+
+pub fn parse_manifest(String) -> PackageManifest
+
+pub fn parse_snapshot_bundle(String) -> Array[NamedFile]
+
+pub fn release_checklist(ProjectSnapshot) -> String
+
+pub fn rule_catalog() -> Array[RuleSpec]
+
+pub fn rule_catalog_markdown() -> String
+
+pub fn rules_for_kind(CheckKind) -> Array[RuleSpec]
+
+pub fn rules_markdown() -> String
+
+pub fn snapshot_from_bundle(String, project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
+
+pub fn snapshot_from_files(Array[NamedFile], project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
+
+// Errors
+
+// Types and methods
+pub(all) struct AuditMetrics {
+  pass_count : Int
+  warn_count : Int
+  fail_count : Int
+  command_count : Int
+  test_fixture_count : Int
+  example_count : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct AuditReport {
+  project_name : String
+  score : Int
+  max_score : Int
+  verdict : String
+  package_name : String
+  repository : String
+  findings : Array[Finding]
+  metrics : AuditMetrics
+} derive(Eq, @debug.Debug)
+pub fn AuditReport::has_blockers(Self) -> Bool
+pub fn AuditReport::repair_steps(Self) -> Array[RepairStep]
+pub fn AuditReport::to_json(Self) -> String
+pub fn AuditReport::to_markdown(Self) -> String
+pub fn AuditReport::to_release_checklist(Self) -> String
+
+pub(all) enum CheckKind {
+  PackageConfig
+  Readme
+  ContinuousIntegration
+  Tests
+  Examples
+  Build
+  Mooncakes
+  GitTrace
+  License
+  Boundary
+  DocProof
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DocProofReport {
+  snippet_count : Int
+  runnable_snippet_count : Int
+  source_count : Int
+  unclear_source_count : Int
+  license_issue_count : Int
+  verdict : String
+  snippets : Array[DocSnippet]
+  sources : Array[SourceEvidence]
+} derive(Eq, @debug.Debug)
+pub fn DocProofReport::to_markdown(Self) -> String
+
+pub(all) struct DocSnippet {
+  index : Int
+  language : String
+  body : String
+  runnable : Bool
+  label : String
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Finding {
+  id : String
+  kind : CheckKind
+  severity : Severity
+  title : String
+  detail : String
+  repair : String
+  evidence : String
+  penalty : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct NamedFile {
+  path : String
+  content : String
+} derive(Eq, @debug.Debug)
+
+pub(all) struct PackageManifest {
+  module_name : String
+  version : String
+  readme : String
+  repository : String
+  license : String
+  description : String
+  owner : String
+  package_name : String
+  has_valid_name : Bool
+  has_semver : Bool
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ProjectSnapshot {
+  name : String
+  moon_mod : String
+  readme : String
+  ci_workflow : String
+  license_text : String
+  examples : Array[String]
+  tests : Array[String]
+  commands : Array[String]
+  changelog : String
+  design_notes : String
+  issue_notes : String
+  commit_count : Int
+  repository_public : Bool
+  mooncakes_published : Bool
+  mooncakes_owner : String
+  mooncakes_package : String
+} derive(Eq, @debug.Debug)
+pub fn ProjectSnapshot::ProjectSnapshot(name? : String, moon_mod? : String, readme? : String, ci_workflow? : String, license_text? : String, examples? : Array[String], tests? : Array[String], commands? : Array[String], changelog? : String, design_notes? : String, issue_notes? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> Self
+
+pub(all) struct RepairStep {
+  id : String
+  kind : CheckKind
+  severity : Severity
+  title : String
+  action : String
+  blocking : Bool
+} derive(Eq, @debug.Debug)
+
+pub(all) struct RuleSpec {
+  id : String
+  kind : CheckKind
+  default_severity : Severity
+  title : String
+  evidence_hint : String
+  repair_hint : String
+  penalty : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) enum Severity {
+  Pass
+  Warn
+  Fail
+} derive(Eq, @debug.Debug)
+
+pub(all) struct SourceEvidence {
+  name : String
+  kind : SourceKind
+  source_url : String
+  license : String
+  note : String
+} derive(Eq, @debug.Debug)
+pub fn SourceEvidence::SourceEvidence(name? : String, kind? : SourceKind, source_url? : String, license? : String, note? : String) -> Self
+
+pub(all) enum SourceKind {
+  OwnedCode
+  ThirdPartyCode
+  Dataset
+  Asset
+  GeneratedText
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits

@@ -1,13 +1,13 @@
 # Research Notes
 
-Date: 2026-08-17
+Date: 2026-08-18
 
 ## Mooncakes Search
 
 Checked `https://mooncakes.io/api/v0/modules`.
 
-- Exact `harborcheck` match before first publication: 0.
-- Exact package name `JM-ai-nb/harborcheck` before first publication: 0.
+- The short keyword `harborcheck` is no longer unique on Mooncakes.
+- Exact final package name `NBB2006/docproof-harbor` before final publication: 0.
 
 Closest keyword groups found in Mooncakes:
 
@@ -33,4 +33,4 @@ This keeps HarborCheck complementary to packages that automate releases or inspe
 
 ## Naming Decision
 
-The name `HarborCheck` is retained for the `JM-ai-nb/harborcheck` submission, but the meaning is narrowed: checking whether the materials entering a MoonBit project harbor have reproducible examples and clear provenance.
+The public package name `NBB2006/docproof-harbor` is used for the final submission so the Mooncakes identity stays unique. The project name `HarborCheck` is retained in the README and examples, but the meaning is narrowed: checking whether the materials entering a MoonBit project harbor have reproducible examples and clear provenance.

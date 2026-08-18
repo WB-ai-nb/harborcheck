@@ -1,27 +1,31 @@
 # HarborCheck 最终验收说明
 
-日期：2026-08-17
+日期：2026-08-18
 
 ## 目标提交链接
 
 - GitHub 仓库：<https://github.com/JM-ai-nb/harborcheck>
-- Mooncakes 包：<https://mooncakes.io/docs/JM-ai-nb/harborcheck>
-- Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/JM-ai-nb/harborcheck>
+- Mooncakes 包：<https://mooncakes.io/docs/NBB2006/docproof-harbor>
+- Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/NBB2006/docproof-harbor>
 - 最新 CI：<https://github.com/JM-ai-nb/harborcheck/actions>
 
-## 为什么 GitHub Dashboard 里还没有
+## 账号与链接说明
 
-GitHub Dashboard 只显示当前登录账号自己的仓库。当前浏览器登录账号是 `JM-ai-nb`，如果 Dashboard 仍显示 “Create your first project”，说明 `JM-ai-nb/harborcheck` 这个公开仓库还没有在该账号下创建，或本地代码还没有推送上去。
+参赛者身份信息统一为：周丽，15256912424，2269318371@qq.com。
 
-本地项目已经统一为 `JM-ai-nb/harborcheck`。下一步需要在 GitHub 网页或 GitHub Desktop 中创建同名公开仓库，然后把当前本地 `main` 分支推送到该仓库。
+GitHub 仓库归属 `JM-ai-nb`，公开仓库地址是 `https://github.com/JM-ai-nb/harborcheck`。
 
-创建仓库时不要添加 README、LICENSE 或 `.gitignore`，避免和本地已有文件冲突。
+Mooncakes 登录账号显示为 `NBB2006`，因此 `moon.mod` 的包名必须是 `NBB2006/docproof-harbor` 才能通过 `moon publish` 的账号校验。这只是 Mooncakes 平台用户名，不是参赛者身份，也不是他人信息。
+
+如果 GitHub Dashboard 仍显示 “Create your first project”，请以直接仓库链接为准：<https://github.com/JM-ai-nb/harborcheck>。GitHub Dashboard 只显示当前登录账号自己的仓库或页面缓存状态。
 
 ## 当前本地证据
 
-- 本地包名：`JM-ai-nb/harborcheck`
+- 本地包名：`NBB2006/docproof-harbor`
 - 目标仓库地址：`https://github.com/JM-ai-nb/harborcheck.git`
 - 本地测试结果：`Total tests: 22, passed: 22, failed: 0.`
+- Mooncakes 发布结果：`moon publish` 返回 `Server status: 200 OK`
+- Mooncakes manifest 状态：`has_package=true`，`build_status=success`
 - 根目录许可证：`LICENSE`，MIT
 - 申报书：`SUBMISSION.md`
 - 测试记录：`docs/test-record.md`
@@ -42,12 +46,19 @@ moon run examples/basic
 moon run cmd/main
 ```
 
-## 验收前必须完成
+## 当前已完成
 
-- 在 `JM-ai-nb` 下创建公开 GitHub 仓库 `harborcheck`。
-- 推送当前本地 `main` 分支到 `https://github.com/JM-ai-nb/harborcheck.git`。
-- 等 GitHub Actions CI 在 `JM-ai-nb/harborcheck` 下运行成功。
-- 执行 `moon login`，然后运行 `moon publish --dry-run` 和 `moon publish`，发布 `JM-ai-nb/harborcheck` 到 mooncakes.io。
-- 发布后确认 `https://mooncakes.io/docs/JM-ai-nb/harborcheck` 和 manifest 可以访问。
+- MoonBit 作为主要实现语言，根目录为有效 MoonBit 项目。
+- `moon check --deny-warn`、`moon build`、`moon test --deny-warn`、`moon fmt --check`、`moon info` 均已通过。
+- `moon run examples/basic` 和 `moon run cmd/main` 均可运行。
+- 已使用 Mooncakes 账号 `NBB2006` 发布 `NBB2006/docproof-harbor`，服务端返回 `200 OK`。
+- 申报书、README、测试记录、设计说明、Issue 记录、更新日志、发布检查清单和许可证文件已在仓库内保留。
 
-当前本机未登录 Mooncakes，因此 `moon publish --dry-run` 会提示缺少 `C:\Users\11619\.moon\credentials.json`。这不是代码问题，但在最终验收前必须用参赛者账号登录并完成发布。
+## 验收前仍需确认
+
+- 确认公开 GitHub 仓库 `https://github.com/JM-ai-nb/harborcheck` 可以访问。
+- 推送当前本地 `main` 分支的最终提交到 `https://github.com/JM-ai-nb/harborcheck.git`。
+- 等 GitHub Actions CI 在 `JM-ai-nb/harborcheck` 下针对最终提交运行成功。
+- 发布后确认 `https://mooncakes.io/docs/NBB2006/docproof-harbor` 和 manifest 可以访问，且 manifest 保持 `has_package=true`、`build_status=success`。
+
+当前本机已经通过 `moon login` 保存 Mooncakes 凭据；`moon publish` 已完成，后续以 manifest 和 docs 页面实际访问结果为准。

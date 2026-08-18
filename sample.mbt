@@ -3,7 +3,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
   ProjectSnapshot(
     name="HarborCheck",
     moon_mod=(
-      #|name = "JM-ai-nb/harborcheck"
+      #|name = "NBB2006/docproof-harbor"
       #|version = "0.1.2"
       #|readme = "README.md"
       #|repository = "https://github.com/JM-ai-nb/harborcheck.git"
@@ -18,7 +18,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       #|
       #|## Installation
       #|
-      #|moon add JM-ai-nb/harborcheck
+      #|moon add NBB2006/docproof-harbor
       #|
       #|## Usage
       #|
@@ -89,7 +89,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     commit_count=10,
     repository_public=true,
     mooncakes_published=true,
-    mooncakes_owner="JM-ai-nb",
-    mooncakes_package="harborcheck",
+    mooncakes_owner="NBB2006",
+    mooncakes_package="docproof-harbor",
   )
 }

@@ -9,7 +9,7 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "JM-ai-nb/harborcheck"
+name = "NBB2006/docproof-harbor"
 
 version = "0.1.2"
 

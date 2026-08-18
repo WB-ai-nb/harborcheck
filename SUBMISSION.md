@@ -6,7 +6,7 @@
 - 参赛者：周丽
 - 联系方式：15256912424 / 2269318371@qq.com
 - GitHub 仓库链接：https://github.com/JM-ai-nb/harborcheck
-- Mooncakes 包名：JM-ai-nb/harborcheck
+- Mooncakes 包名：NBB2006/docproof-harbor
 - 项目方向：MoonBit 原生文档验证工具 / 示例可复现检查 / 开源合规来源证明
 - 是否为移植项目：否，原创 MoonBit 开源项目
 - 开源许可证：MIT

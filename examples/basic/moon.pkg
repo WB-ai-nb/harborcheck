@@ -1,5 +1,5 @@
 import {
-  "JM-ai-nb/harborcheck",
+  "NBB2006/docproof-harbor" @harborcheck,
 }
 
 pkgtype(kind: "executable")
