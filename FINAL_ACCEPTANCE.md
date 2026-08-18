@@ -20,7 +20,7 @@ GitHub Dashboard 只显示当前登录账号自己的仓库。当前浏览器登
 ## 当前本地证据
 
 - 本地包名：`JM-ai-nb/harborcheck`
-- 本地仓库地址配置：`https://github.com/JM-ai-nb/harborcheck.git`
+- 目标仓库地址：`https://github.com/JM-ai-nb/harborcheck.git`
 - 本地测试结果：`Total tests: 22, passed: 22, failed: 0.`
 - 根目录许可证：`LICENSE`，MIT
 - 申报书：`SUBMISSION.md`
