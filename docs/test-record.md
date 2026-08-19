@@ -21,6 +21,7 @@ moon run examples/basic
 moon run cmd/main
 moon package --list
 moon publish --dry-run
+moon publish
 ```
 
 Result:
@@ -33,17 +34,13 @@ Result:
 - `examples/basic`: printed audit report `100/100 ready`, identity proof `consistent`, and doc proof `ready`.
 - `cmd/main`: printed package `WB-ai-nb/docproof-harbor`, `doc-proof=ready`, and `identity-proof=consistent`.
 - `moon package --list`: passed and produced `_build/publish/WB-ai-nb-docproof-harbor-0.1.2.zip`.
-- `moon publish --dry-run`: local package validation passed, extracted package check passed, then server rejected because the authenticated Mooncakes user did not match `WB-ai-nb`.
+- `moon publish --dry-run`: local package validation passed, extracted package check passed, and the server returned `202 Accepted` with dry-run completed successfully.
+- `moon publish`: local package validation passed, extracted package check passed, and the server returned `200 OK`.
 - GitHub remote verification: `WB-ai-nb/harborcheck` is public, default branch is `main`, latest CI conclusion is `success`, and latest remote commit author is `WB-ai-nb <wubu1234@qq.com>`.
-- Mooncakes online verification: `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor` returned `404 Not Found`, so the package is not published yet.
-- Mooncakes login verification: switching to `WB-ai-nb` was attempted, but password authentication did not succeed.
+- Mooncakes login verification: authenticated username was `WB-ai-nb`.
+- Mooncakes online verification: `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor` returned package `WB-ai-nb/docproof-harbor`, version `0.1.2`, `has_package=true`, and `build_status=success`.
 
-Required follow-up:
-
-- Run `moon login` and switch Mooncakes to `WB-ai-nb`.
-- Re-run `moon publish --dry-run`.
-- Run `moon publish`.
-- Confirm `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor`.
+Required follow-up: none for the repository acceptance checklist.
 
 ## 2026-08-18 Previous Verification
 
