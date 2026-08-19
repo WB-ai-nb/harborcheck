@@ -47,6 +47,30 @@ Important fields:
 - `release_checklist(snapshot)` returns actionable remediation steps.
 - `example_snapshot()` returns a complete fixture for demos and smoke tests.
 
+## Identity Proof Model
+
+`SubmissionIdentity` captures the canonical applicant identity expected across submission text, GitHub repository links, git author settings and Mooncakes package metadata.
+
+Important types:
+
+- `SubmissionIdentity`: applicant name, contact fields, GitHub owner, repository name, Mooncakes owner and package name.
+- `IdentityEvidence`: one observed value from submission materials, git config, `moon.mod` or repository URL.
+- `IdentityReport`: score, verdict and per-field identity findings.
+
+## Identity Functions
+
+- `identity_consistency(identity, evidence)` compares arbitrary evidence records with a canonical identity.
+- `acceptance_identity_report(identity, snapshot, submission_text)` builds identity evidence from a project snapshot and submission document.
+- `acceptance_identity_markdown(identity, snapshot, submission_text)` renders a reviewer-friendly Markdown proof.
+- `IdentityReport::has_mismatch()` returns true when any required identity field diverges.
+- `IdentityReport::to_json()` exports compact machine-readable evidence.
+
+Verdicts:
+
+- `consistent`: all provided identity evidence matches the canonical applicant identity.
+- `needs-review`: unknown evidence keys were supplied and should be reviewed.
+- `identity-mismatch`: at least one required identity field is missing or inconsistent.
+
 ## Report Semantics
 
 `AuditReport.score` starts at 100 and subtracts rule penalties. `ready` requires zero failed checks and a score of at least 90. `almost-ready` allows at most two failures and a score of at least 75. Everything else is `needs-work`.

@@ -6,6 +6,10 @@ import {
 }
 
 // Values
+pub fn acceptance_identity_markdown(SubmissionIdentity, ProjectSnapshot, String, git_user_name? : String, git_user_email? : String, git_remote? : String) -> String
+
+pub fn acceptance_identity_report(SubmissionIdentity, ProjectSnapshot, String, git_user_name? : String, git_user_email? : String, git_remote? : String) -> IdentityReport
+
 pub fn audit(ProjectSnapshot) -> AuditReport
 
 pub fn audit_json(ProjectSnapshot) -> String
@@ -25,6 +29,12 @@ pub fn extract_doc_snippets(String) -> Array[DocSnippet]
 pub fn find_rule(String) -> RuleSpec?
 
 pub fn harborcheck_example_snapshot() -> ProjectSnapshot
+
+pub fn identity_consistency(SubmissionIdentity, Array[IdentityEvidence]) -> IdentityReport
+
+pub fn identity_json(IdentityReport) -> String
+
+pub fn identity_markdown(IdentityReport) -> String
 
 pub fn parse_manifest(String) -> PackageManifest
 
@@ -117,6 +127,35 @@ pub(all) struct Finding {
   penalty : Int
 } derive(Eq, @debug.Debug)
 
+pub(all) struct IdentityEvidence {
+  key : String
+  value : String
+  source : String
+  note : String
+} derive(Eq, @debug.Debug)
+pub fn IdentityEvidence::IdentityEvidence(key? : String, value? : String, source? : String, note? : String) -> Self
+
+pub(all) struct IdentityFinding {
+  id : String
+  severity : Severity
+  title : String
+  expected : String
+  actual : String
+  source : String
+  detail : String
+} derive(Eq, @debug.Debug)
+
+pub(all) struct IdentityReport {
+  canonical : SubmissionIdentity
+  evidence : Array[IdentityEvidence]
+  findings : Array[IdentityFinding]
+  score : Int
+  verdict : String
+} derive(Eq, @debug.Debug)
+pub fn IdentityReport::has_mismatch(Self) -> Bool
+pub fn IdentityReport::to_json(Self) -> String
+pub fn IdentityReport::to_markdown(Self) -> String
+
 pub(all) struct NamedFile {
   path : String
   content : String
@@ -196,6 +235,17 @@ pub(all) enum SourceKind {
   Asset
   GeneratedText
 } derive(Eq, @debug.Debug)
+
+pub(all) struct SubmissionIdentity {
+  applicant_name : String
+  phone : String
+  email : String
+  github_owner : String
+  repository_name : String
+  mooncakes_owner : String
+  package_name : String
+} derive(Eq, @debug.Debug)
+pub fn SubmissionIdentity::SubmissionIdentity(applicant_name? : String, phone? : String, email? : String, github_owner? : String, repository_name? : String, mooncakes_owner? : String, package_name? : String) -> Self
 
 // Type aliases
 

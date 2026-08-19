@@ -8,10 +8,11 @@ HarborCheck 是一个 MoonBit 原生的 README 示例验证与开源来源证明
 
 ## 项目边界
 
-HarborCheck 现在主打两个能力：
+HarborCheck 现在主打三个能力：
 
 - 文档示例证明：提取 README / docs 中的 fenced code block，识别 MoonBit 示例是否具备可运行形态；
-- 来源证明：记录自有代码、第三方代码、数据集、素材和生成文本的来源、许可证和说明，输出合规风险。
+- 来源证明：记录自有代码、第三方代码、数据集、素材和生成文本的来源、许可证和说明，输出合规风险；
+- 身份一致性证明：检查申报书、GitHub 仓库、`moon.mod`、Mooncakes 包名和 git 提交身份是否使用同一套申请人信息。
 
 项目仍保留 `audit` 快照检查，作为附属的提交材料清单能力，用来确认 README、CI、测试、示例、许可证和 Mooncakes 元数据是否完整。
 
@@ -80,6 +81,9 @@ moon publish --dry-run
 - `SourceEvidence(...)`：记录自有代码、第三方代码、数据、素材或生成文本的来源证明；
 - `doc_proof(markdown, sources)`：生成文档示例与来源证明报告；
 - `doc_proof_markdown(markdown, sources)` / `DocProofReport::to_markdown()`：导出 Markdown 证明报告；
+- `SubmissionIdentity(...)`：定义申报材料、GitHub 和 Mooncakes 应统一使用的身份；
+- `acceptance_identity_report(identity, snapshot, submission_text)`：生成身份一致性报告；
+- `acceptance_identity_markdown(identity, snapshot, submission_text)`：导出身份一致性 Markdown 证明；
 - `ProjectSnapshot(...)`：描述一个项目的提交材料快照；
 - `parse_manifest(text)`：从 `moon.mod` 文本中提取包名、版本、仓库、许可证和描述；
 - `snapshot_from_bundle(text)`：解析 `--- file: path` 分隔的仓库快照文本；
@@ -92,6 +96,7 @@ moon publish --dry-run
 - README / docs 中 Markdown 代码块提取；
 - MoonBit 示例可运行形态识别；
 - 自有代码、第三方代码、数据集、素材、生成文本的来源证明建模；
+- 申报身份、仓库 owner、模块 namespace、Mooncakes owner、包名和 git 提交身份一致性检查；
 - 许可证信号检查，支持常见 OSI 许可证和开放素材许可证；
 - MoonBit 包配置字段检查：`name`、`version`、`readme`、`repository`、`license`、`description`；
 - CI、测试、示例、维护记录和 Mooncakes 发布元数据清单检查；

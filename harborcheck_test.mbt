@@ -253,3 +253,61 @@ test "doc proof flags unknown external provenance" {
   @test.assert_eq(report.unclear_source_count, 1)
   @test.assert_eq(report.license_issue_count, 1)
 }
+
+///|
+test "identity proof confirms one applicant across submission and package" {
+  let identity = @harborcheck.SubmissionIdentity(
+    applicant_name="Project Applicant",
+    phone="10000000000",
+    email="owner@example.invalid",
+    github_owner="WB-ai-nb",
+    repository_name="harborcheck",
+    mooncakes_owner="WB-ai-nb",
+    package_name="docproof-harbor",
+  )
+  let submission =
+    #|Project Applicant
+    #|10000000000
+    #|owner@example.invalid
+    #|https://github.com/WB-ai-nb/harborcheck
+    #|WB-ai-nb/docproof-harbor
+    #|
+  let report = @harborcheck.acceptance_identity_report(
+    identity,
+    @harborcheck.example_snapshot(),
+    submission,
+    git_user_name="WB-ai-nb",
+    git_user_email="owner@example.invalid",
+    git_remote="https://github.com/WB-ai-nb/harborcheck.git",
+  )
+  @test.assert_eq(report.verdict, "consistent")
+  @test.assert_eq(report.score, 100)
+  @test.assert_eq(report.has_mismatch(), false)
+  assert_true(report.to_markdown().contains("HarborCheck Identity Proof"))
+  assert_true(report.to_json().contains("\"verdict\":\"consistent\""))
+}
+
+///|
+test "identity proof catches mixed owner evidence" {
+  let identity = @harborcheck.SubmissionIdentity(
+    applicant_name="Project Applicant",
+    phone="10000000000",
+    email="owner@example.invalid",
+    github_owner="WB-ai-nb",
+    repository_name="harborcheck",
+    mooncakes_owner="WB-ai-nb",
+    package_name="docproof-harbor",
+  )
+  let report = @harborcheck.acceptance_identity_report(
+    identity,
+    @harborcheck.example_snapshot(),
+    "Project Applicant owner@example.invalid",
+    git_user_name="OtherUser",
+    git_user_email="other@example.invalid",
+    git_remote="https://github.com/OtherUser/harborcheck.git",
+  )
+  @test.assert_eq(report.verdict, "identity-mismatch")
+  @test.assert_eq(report.has_mismatch(), true)
+  assert_true(report.score < 80)
+  assert_true(report.to_markdown().contains("git.user.name"))
+}
