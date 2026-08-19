@@ -25,9 +25,9 @@ Mooncakes 最终也必须登录 `WB-ai-nb`，因此 `moon.mod` 的包名保持�
 - 目标仓库地址：`https://github.com/WB-ai-nb/harborcheck.git`
 - 本地测试结果：`Total tests: 24, passed: 24, failed: 0.`
 - 身份一致性示例：`identity-proof=consistent`
-- GitHub Actions CI：仓库推送到 `WB-ai-nb/harborcheck` 后由 `.github/workflows/ci.yml` 自动运行
-- Mooncakes 发布状态：待本机 Mooncakes 登录切换到 `WB-ai-nb` 后执行
-- 当前发布阻塞：本机认证仍是其他 Mooncakes 账号，服务端返回 `403 User mismatch`
+- GitHub Actions CI：远程 `main` 分支最近一次 CI 已完成且结果为 `success`
+- Mooncakes 发布状态：尚未发布，manifest 当前返回 `404 Not Found`
+- 当前发布阻塞：本机 Mooncakes 认证仍是其他账号，`moon publish --dry-run` 服务端返回 `403 User mismatch`；切换到 `WB-ai-nb` 时密码登录未通过
 - 根目录许可证：`LICENSE`，MIT
 - 申报书：`SUBMISSION.md`
 - 测试记录：`docs/test-record.md`
@@ -64,4 +64,4 @@ moon run cmd/main
 - Mooncakes 文档：<https://mooncakes.io/docs/WB-ai-nb/docproof-harbor>
 - Mooncakes manifest：<https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor>
 
-需要先完成两步线上动作：将本地 `main` 推送到 `WB-ai-nb/harborcheck`，再使用 `moon login` 切换到 Mooncakes 账号 `WB-ai-nb` 后执行 `moon publish --dry-run` 和 `moon publish`。
+GitHub 侧已经满足公开仓库、默认分支、提交记录和 CI 要求。验收前还需要完成 Mooncakes 侧线上动作：使用 `moon login` 成功切换到 Mooncakes 账号 `WB-ai-nb`，再执行 `moon publish --dry-run` 和 `moon publish`，最后确认 manifest 链接不再返回 404。
