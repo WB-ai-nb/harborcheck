@@ -1,6 +1,48 @@
 # Test Record
 
-## 2026-08-18 Final Acceptance Verification
+## 2026-08-19 Local Acceptance Verification
+
+Environment:
+
+- MoonBit: `moon 0.1.20260814`
+- moonc: `v0.10.8+8606a5800`
+- Target: default `wasm`
+
+Commands:
+
+```bash
+moon version --all
+moon info
+moon fmt --check
+moon check --deny-warn
+moon build
+moon test --deny-warn
+moon run examples/basic
+moon run cmd/main
+moon package --list
+moon publish --dry-run
+```
+
+Result:
+
+- `moon info`: passed and generated `pkg.generated.mbti`.
+- `moon fmt --check`: passed.
+- `moon check --deny-warn`: passed.
+- `moon build`: passed.
+- `moon test --deny-warn`: 24 tests passed, 0 failed.
+- `examples/basic`: printed audit report `100/100 ready`, identity proof `consistent`, and doc proof `ready`.
+- `cmd/main`: printed package `WB-ai-nb/docproof-harbor`, `doc-proof=ready`, and `identity-proof=consistent`.
+- `moon package --list`: passed and produced `_build/publish/WB-ai-nb-docproof-harbor-0.1.2.zip`.
+- `moon publish --dry-run`: local package validation passed, extracted package check passed, then server rejected because the authenticated Mooncakes user did not match `WB-ai-nb`.
+
+Required follow-up:
+
+- Run `moon login` and switch Mooncakes to `WB-ai-nb`.
+- Re-run `moon publish --dry-run`.
+- Run `moon publish`.
+- Confirm `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor`.
+
+## 2026-08-18 Previous Verification
 
 Environment:
 
@@ -31,11 +73,7 @@ Result:
 - `moon info`: passed and generated `pkg.generated.mbti` API interface files.
 - `examples/basic`: printed audit report `100/100 ready`, package `WB-ai-nb/docproof-harbor`, and doc proof `ready`.
 - `cmd/main`: printed `HarborCheck ready 100/100`, package `WB-ai-nb/docproof-harbor`, and `doc-proof=ready`.
-- `moon publish --dry-run`: server returned `202 Accepted` and reported dry run completed for `WB-ai-nb/docproof-harbor` version `0.1.2`.
-- `moon publish`: server returned `200 OK`.
-- Mooncakes manifest: `https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor`, `has_package=true`, `build_status=success`.
-- GitHub repository default branch: `main`.
-- GitHub Actions: `https://github.com/WB-ai-nb/harborcheck/actions`, latest default-branch run verified as `success`.
+- This record is superseded by the 2026-08-19 verification after identity history was rewritten and the identity proof feature was added.
 
 ## 2026-08-17 Local Verification
 

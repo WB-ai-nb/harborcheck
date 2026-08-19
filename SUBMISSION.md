@@ -30,12 +30,13 @@ HarborCheck 面向 MoonBit 包作者和黑客松项目维护者，重点解决 R
 - 建模自有代码、第三方代码、数据集、素材和生成文本的来源证明；
 - 检查来源链接、许可证和说明是否清晰；
 - 生成文档示例与来源证明 Markdown 报告；
+- 检查申报书、GitHub 仓库、git config、`moon.mod` 和 Mooncakes 包名是否使用同一套身份；
 - 保留 MoonBit 包配置、README、CI、测试、示例、许可证和 Mooncakes 元数据清单检查；
 - 提供黑盒测试、白盒测试、示例 smoke、CLI smoke、README、API 文档、设计说明、Issue 记录、CHANGELOG 和 GitHub Actions CI。
 
 ## 技术实现
 
-项目以 MoonBit 为主要实现语言，运行时仅依赖 MoonBit 标准核心库。核心数据结构包括 `DocSnippet`、`SourceEvidence`、`DocProofReport` 和 `ProjectSnapshot`。核心 API 包括 `extract_doc_snippets`、`doc_proof`、`doc_proof_markdown`、`audit`、`audit_markdown` 和 `audit_json`。
+项目以 MoonBit 为主要实现语言，运行时仅依赖 MoonBit 标准核心库。核心数据结构包括 `DocSnippet`、`SourceEvidence`、`DocProofReport`、`ProjectSnapshot` 和 `SubmissionIdentity`。核心 API 包括 `extract_doc_snippets`、`doc_proof`、`doc_proof_markdown`、`audit`、`audit_markdown`、`audit_json` 和 `acceptance_identity_report`。
 
 ## 可运行示例与测试
 
@@ -51,7 +52,7 @@ moon run cmd/main
 moon publish --dry-run
 ```
 
-当前测试覆盖正常示例、错误来源、边界输入、Markdown 导出、JSON 导出、快照解析和 smoke 入口。
+当前测试覆盖正常示例、错误来源、边界输入、Markdown 导出、JSON 导出、快照解析、身份一致性检查和 smoke 入口。
 
 ## 原创或参考说明
 
