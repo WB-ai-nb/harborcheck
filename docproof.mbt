@@ -184,7 +184,7 @@ pub fn doc_proof(
 ///|
 pub fn DocProofReport::to_markdown(self : DocProofReport) -> String {
   let out = StringBuilder()
-  out.write_string("# HarborCheck Doc Proof\n\n")
+  out.write_string("# ReviewProof Doc Proof\n\n")
   out.write_string("- Verdict: " + self.verdict + "\n")
   out.write_string("- Snippets: " + self.snippet_count.to_string() + "\n")
   out.write_string(

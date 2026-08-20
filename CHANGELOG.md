@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 - 2026-08-20
+
+- Repositioned the project from HarborCheck to ReviewProof after initial-review overlap feedback.
+- Added explicit related-prior-work disclosure for `EJJ-ai-nb/harborcheck`.
+- Added `PriorWork`, `ExtensionEvidence`, `ReviewFeedback`, `ReviewFinding` and `ReviewResponse`.
+- Added `review_feedback_response`, `review_feedback_markdown` and `example_review_feedback`.
+- Added tests for missing prior-work disclosure and completed differentiation evidence.
+- Changed Mooncakes package name to `WB-ai-nb/reviewproof-kit`.
+- Updated README, submission proposal, design notes, research notes and resubmission response material.
+
 ## 0.1.2 - 2026-08-17
 
 - Fixed the README minimum example fence so Mooncakes documentation rendering can parse the nested Markdown sample safely.

@@ -1,5 +1,5 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "WB-ai-nb/docproof-harbor"
+package "WB-ai-nb/reviewproof-kit"
 
 import {
   "moonbitlang/core/debug",
@@ -22,6 +22,8 @@ pub fn doc_proof(String, Array[SourceEvidence]) -> DocProofReport
 
 pub fn doc_proof_markdown(String, Array[SourceEvidence]) -> String
 
+pub fn example_review_feedback() -> ReviewFeedback
+
 pub fn example_snapshot() -> ProjectSnapshot
 
 pub fn extract_doc_snippets(String) -> Array[DocSnippet]
@@ -41,6 +43,10 @@ pub fn parse_manifest(String) -> PackageManifest
 pub fn parse_snapshot_bundle(String) -> Array[NamedFile]
 
 pub fn release_checklist(ProjectSnapshot) -> String
+
+pub fn review_feedback_markdown(ReviewFeedback) -> String
+
+pub fn review_feedback_response(ReviewFeedback) -> ReviewResponse
 
 pub fn rule_catalog() -> Array[RuleSpec]
 
@@ -116,6 +122,15 @@ pub(all) struct DocSnippet {
   label : String
 } derive(Eq, @debug.Debug)
 
+pub(all) struct ExtensionEvidence {
+  feature : String
+  implementation : String
+  proof : String
+  value : String
+  implemented : Bool
+} derive(Eq, @debug.Debug)
+pub fn ExtensionEvidence::ExtensionEvidence(feature? : String, implementation? : String, proof? : String, value? : String, implemented? : Bool) -> Self
+
 pub(all) struct Finding {
   id : String
   kind : CheckKind
@@ -174,6 +189,16 @@ pub(all) struct PackageManifest {
   has_semver : Bool
 } derive(Eq, @debug.Debug)
 
+pub(all) struct PriorWork {
+  package_name : String
+  version : String
+  repository : String
+  license : String
+  overlap : String
+  relation : String
+} derive(Eq, @debug.Debug)
+pub fn PriorWork::PriorWork(package_name? : String, version? : String, repository? : String, license? : String, overlap? : String, relation? : String) -> Self
+
 pub(all) struct ProjectSnapshot {
   name : String
   moon_mod : String
@@ -202,6 +227,39 @@ pub(all) struct RepairStep {
   action : String
   blocking : Bool
 } derive(Eq, @debug.Debug)
+
+pub(all) struct ReviewFeedback {
+  project_title : String
+  applicant_package : String
+  repository : String
+  notice : String
+  prior_work : Array[PriorWork]
+  relation_statement : String
+  extension_evidence : Array[ExtensionEvidence]
+  resubmit_deadline : String
+} derive(Eq, @debug.Debug)
+pub fn ReviewFeedback::ReviewFeedback(project_title? : String, applicant_package? : String, repository? : String, notice? : String, prior_work? : Array[PriorWork], relation_statement? : String, extension_evidence? : Array[ExtensionEvidence], resubmit_deadline? : String) -> Self
+
+pub(all) struct ReviewFinding {
+  id : String
+  severity : Severity
+  title : String
+  detail : String
+  action : String
+  evidence : String
+  penalty : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ReviewResponse {
+  verdict : String
+  score : Int
+  ready_to_resubmit : Bool
+  overlap_risk : String
+  prior_count : Int
+  implemented_extension_count : Int
+  findings : Array[ReviewFinding]
+} derive(Eq, @debug.Debug)
+pub fn ReviewResponse::to_markdown(Self, ReviewFeedback) -> String
 
 pub(all) struct RuleSpec {
   id : String

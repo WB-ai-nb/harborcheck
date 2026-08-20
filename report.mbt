@@ -27,7 +27,7 @@ fn kind_text(kind : CheckKind) -> String {
 ///|
 pub fn AuditReport::to_markdown(self : AuditReport) -> String {
   let out = StringBuilder()
-  out.write_string("# HarborCheck Audit\n\n")
+  out.write_string("# ReviewProof Audit\n\n")
   out.write_string("- Project: " + self.project_name + "\n")
   out.write_string("- Package: " + self.package_name + "\n")
   out.write_string("- Repository: " + self.repository + "\n")

@@ -1,24 +1,28 @@
 ///|
 pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
   ProjectSnapshot(
-    name="HarborCheck",
+    name="ReviewProof",
     moon_mod=(
-      #|name = "WB-ai-nb/docproof-harbor"
-      #|version = "0.1.2"
+      #|name = "WB-ai-nb/reviewproof-kit"
+      #|version = "0.2.0"
       #|readme = "README.md"
       #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
       #|license = "MIT"
-      #|description = "MoonBit-native README example verifier and open-source provenance proof toolkit"
+      #|description = "MoonBit-native review feedback, overlap disclosure and resubmission proof toolkit"
       #|
     ),
     readme=(
-      #|# HarborCheck
+      #|# ReviewProof
       #|
-      #|HarborCheck solves the documentation reproducibility problem by verifying README examples and open-source provenance evidence before a MoonBit package is submitted.
+      #|ReviewProof solves review-feedback correction by recording related prior work, overlap scope and resubmission evidence before a MoonBit package is submitted again.
+      #|
+      #|## Problem
+      #|
+      #|A rejected project needs clear relation disclosure and implemented extension evidence.
       #|
       #|## Installation
       #|
-      #|moon add WB-ai-nb/docproof-harbor
+      #|moon add WB-ai-nb/reviewproof-kit
       #|
       #|## Usage
       #|
@@ -26,11 +30,11 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       #|
       #|## API
       #|
-      #|doc_proof, extract_doc_snippets, audit, audit_markdown and audit_json are the core APIs.
+      #|review_feedback_response, review_feedback_markdown, doc_proof and audit are the core APIs.
       #|
       #|## Supported scope
       #|
-      #|README examples, source provenance, package metadata, CI, tests, license and release trace checks.
+      #|Review feedback, related prior work, extension evidence, README examples, package metadata, CI, tests, license and release trace checks.
       #|
       #|## Out of scope
       #|
@@ -67,7 +71,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     license_text=(
       #|MIT License
       #|
-      #|Copyright (c) 2026 HarborCheck contributors
+      #|Copyright (c) 2026 ReviewProof contributors
       #|
       #|Permission is hereby granted, free of charge, to any person obtaining a copy
       #|of this software and associated documentation files.
@@ -83,13 +87,13 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       "moon check", "moon build", "moon test", "moon run examples/basic", "moon run cmd/main",
       "moon publish --dry-run",
     ],
-    changelog="# Changelog\n\n## 0.1.2\n\nFixed README nested code fence for Mooncakes docs.",
-    design_notes="# Design\n\nPure MoonBit doc-proof and audit rules over a project snapshot.",
+    changelog="# Changelog\n\n## 0.2.0\n\nAdded review feedback correction and resubmission proof model.",
+    design_notes="# Design\n\nPure MoonBit review feedback, prior work disclosure and resubmission proof rules.",
     issue_notes="# Issues\n\n- Verify README snippets.\n- Track source provenance.\n- Keep CI smoke tests reproducible.",
     commit_count=10,
     repository_public=true,
     mooncakes_published=true,
     mooncakes_owner="WB-ai-nb",
-    mooncakes_package="docproof-harbor",
+    mooncakes_package="reviewproof-kit",
   )
 }

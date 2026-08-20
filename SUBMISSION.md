@@ -1,46 +1,49 @@
-# HarborCheck 项目申报书
+# ReviewProof 项目申报书
 
 ## 基本信息
 
-- 项目名称：HarborCheck：MoonBit README 示例验证与开源来源证明工具包
+- 项目名称：ReviewProof：MoonBit 初审反馈复核与补正证明工具包
 - 参赛者：武步
 - 联系方式：19733880451 / wubu1234@qq.com
 - GitHub 仓库链接：https://github.com/WB-ai-nb/harborcheck
-- Mooncakes 包名：WB-ai-nb/docproof-harbor
-- 项目方向：MoonBit 原生文档验证工具 / 示例可复现检查 / 开源合规来源证明
-- 是否为移植项目：否，原创 MoonBit 开源项目
+- Mooncakes 包名：WB-ai-nb/reviewproof-kit
+- 项目方向：MoonBit 原生复审材料生成 / 查重反馈说明 / 开源关系证明
+- 是否为移植项目：否；本项目为原创 MoonBit 工具包，但明确记录相关先行项目和重叠范围
 - 开源许可证：MIT
+
+## 初审反馈与补正说明
+
+本项目 0.1.x 曾以 HarborCheck 名义提交，官方初审反馈指出其与已有 Mooncakes 项目 `EJJ-ai-nb/harborcheck@0.1.2` 高度重叠，且申报书未说明扩展关系。
+
+因此 0.2.0 起，本项目不再以“通用 README 示例验证与开源来源证明工具”作为唯一申报重点，而是调整为“初审反馈复核与补正证明工具包”。`EJJ-ai-nb/harborcheck` 被明确列为相关先行项目和对比对象，重叠的基础检查能力仅作为辅助输入和兼容能力，不作为本次新增创新点。
 
 ## 项目简介
 
-HarborCheck 面向 MoonBit 包作者和黑客松项目维护者，重点解决 README 示例不可复现、文档与代码状态不一致、第三方来源和许可证说明不完整的问题。项目核心由 MoonBit 实现，可以提取 Markdown 代码块、识别 MoonBit 示例的可运行形态、记录来源证明，并输出 Markdown 报告。
+ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项目被指出“与已有包重叠、关系说明不足、补正材料不清楚”时的复审准备问题。它用 MoonBit 数据模型记录驳回通知、相似项目、许可证、重叠范围、新增功能、证明文件和复审截止时间，并输出可提交的 Markdown 补正说明。
 
-## 项目边界调整说明
+## 本次新增内容
 
-当前版本已将项目边界从通用发布材料检查，调整为“README 示例验证与开源来源证明”。`audit` 快照检查仍保留为附属能力，但项目核心卖点是文档示例和来源证明，不是自动发布工具，也不是通用发布审计替代品。
+- `PriorWork`：记录相似 Mooncakes 包、版本、仓库、许可证、重叠范围和关系；
+- `ExtensionEvidence`：记录新增功能、实现文件、证明材料、价值和完成状态；
+- `ReviewFeedback`：建模初审反馈、申报包、仓库、相关先行项目和复审截止时间；
+- `ReviewResponse`：生成复审状态、得分、重叠风险、检查项和补正动作；
+- `review_feedback_response` / `review_feedback_markdown`：生成可复查、可粘贴的复审补正报告；
+- `example_review_feedback`：内置针对本次 `EJJ-ai-nb/harborcheck` 重叠反馈的补正样例；
+- 新增测试覆盖“缺少先行项目说明会失败”和“补齐差异证据后可复审”；
+- 新增 `docs/review-response.md`，直接说明与相似项目关系及本次独立贡献。
 
-## 项目方向与适用场景
+## 与 EJJ-ai-nb/harborcheck 的关系
 
-项目适合 MoonBit 库作者、黑客松参赛者、教学项目和工具开发者。维护者可以把 README、docs、来源记录和项目快照转换为 HarborCheck 输入，用同一套 MoonBit API 生成可复查的证明报告。
+相关先行项目：`EJJ-ai-nb/harborcheck`  
+Mooncakes 版本：官方反馈提到 `0.1.2`，当前线上可查到后续版本  
+许可证：MIT  
+关系说明：本项目承认旧 HarborCheck 范围与该项目存在高度重叠。补正后的 ReviewProof 不再重复申报通用项目清单审计能力，而是新增“评审反馈结构化、重叠项目披露、扩展证据矩阵、复审补正报告生成”的 MoonBit 实现。
 
-## 已实现核心功能
+## 技术路线
 
-- 提取 README / docs 中的 fenced code block；
-- 识别 MoonBit 示例是否具备 `fn main`、`test`、`inspect` 等可运行信号；
-- 建模自有代码、第三方代码、数据集、素材和生成文本的来源证明；
-- 检查来源链接、许可证和说明是否清晰；
-- 生成文档示例与来源证明 Markdown 报告；
-- 检查申报书、GitHub 仓库、git config、`moon.mod` 和 Mooncakes 包名是否使用同一套身份；
-- 保留 MoonBit 包配置、README、CI、测试、示例、许可证和 Mooncakes 元数据清单检查；
-- 提供黑盒测试、白盒测试、示例 smoke、CLI smoke、README、API 文档、设计说明、Issue 记录、CHANGELOG 和 GitHub Actions CI。
-
-## 技术实现
-
-项目以 MoonBit 为主要实现语言，运行时仅依赖 MoonBit 标准核心库。核心数据结构包括 `DocSnippet`、`SourceEvidence`、`DocProofReport`、`ProjectSnapshot` 和 `SubmissionIdentity`。核心 API 包括 `extract_doc_snippets`、`doc_proof`、`doc_proof_markdown`、`audit`、`audit_markdown`、`audit_json` 和 `acceptance_identity_report`。
+项目以 MoonBit 为主要实现语言，运行时仅依赖 MoonBit 标准核心库。核心逻辑是纯函数：外部工具或人工把评审反馈、Mooncakes 包信息和项目证据整理为 `ReviewFeedback`，ReviewProof 输出 `ReviewResponse` 和 Markdown 复审说明。这样既能在测试中复现，也能嵌入 CI、报名材料生成器或教学示例中。
 
 ## 可运行示例与测试
-
-本地可执行：
 
 ```bash
 moon check --deny-warn
@@ -49,15 +52,15 @@ moon test --deny-warn
 moon fmt --check
 moon run examples/basic
 moon run cmd/main
-moon publish --dry-run
+moon package --list
 ```
 
-当前测试覆盖正常示例、错误来源、边界输入、Markdown 导出、JSON 导出、快照解析、身份一致性检查和 smoke 入口。
+`moon run cmd/main` 应输出 `review-proof=resubmit-ready`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性，以及复审反馈补正模型。
 
-## 原创或参考说明
+## 开源与合规说明
 
-本项目为原创 MoonBit 实现，不移植第三方源码，不包含来源不明素材或私有代码。项目使用 MIT License，运行时仅依赖 MoonBit 标准核心库。仓库中如出现示例文本，均作为项目测试夹具使用，并在代码与文档中说明来源边界。
+本仓库使用 MIT License，不包含私有代码、闭源代码、商业代码、外部图片、音频、字体或来源不明素材。`EJJ-ai-nb/harborcheck` 作为相关先行项目记录在 README、申报书和 `docs/review-response.md` 中；本项目不把与其重叠的通用能力作为新增贡献。
 
 ## 后续维护价值
 
-后续可以扩展 README 示例执行结果记录、更多许可证规则、CI 中的文档证明报告导出，以及与外部页面或脚本集成的 JSON 输出。项目功能边界清晰，能够持续服务 MoonBit 包文档质量、示例可复现性和开源合规证明。
+后续可以扩展更多初审反馈类型、Mooncakes 包对比字段、复审材料模板、机器可读 JSON 导出和 CI 报告输出。项目边界清晰，能服务 MoonBit 黑客松参赛项目的复审补正、开源关系披露和长期维护证据管理。

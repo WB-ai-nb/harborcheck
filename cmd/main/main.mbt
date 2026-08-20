@@ -1,18 +1,18 @@
 ///|
 fn main {
-  let report = @harborcheck.audit(@harborcheck.example_snapshot())
-  let identity = @harborcheck.SubmissionIdentity(
+  let report = @reviewproof.audit(@reviewproof.example_snapshot())
+  let identity = @reviewproof.SubmissionIdentity(
     applicant_name="Project Applicant",
     phone="10000000000",
     email="owner@example.invalid",
     github_owner="WB-ai-nb",
     repository_name="harborcheck",
     mooncakes_owner="WB-ai-nb",
-    package_name="docproof-harbor",
+    package_name="reviewproof-kit",
   )
-  let identity_report = @harborcheck.acceptance_identity_report(
+  let identity_report = @reviewproof.acceptance_identity_report(
     identity,
-    @harborcheck.example_snapshot(),
+    @reviewproof.example_snapshot(),
     "Project Applicant 10000000000 owner@example.invalid",
     git_user_name="WB-ai-nb",
     git_user_email="owner@example.invalid",
@@ -25,18 +25,22 @@ fn main {
     #|}
     #|```
     #|
-  let proof = @harborcheck.doc_proof(markdown, [
-    @harborcheck.SourceEvidence(
-      name="HarborCheck source",
-      kind=@harborcheck.OwnedCode,
+  let proof = @reviewproof.doc_proof(markdown, [
+    @reviewproof.SourceEvidence(
+      name="ReviewProof source",
+      kind=@reviewproof.OwnedCode,
       license="MIT",
       note="Original MoonBit implementation by the project applicant",
     ),
   ])
+  let review = @reviewproof.review_feedback_response(
+    @reviewproof.example_review_feedback(),
+  )
   println(
-    "HarborCheck " + report.verdict + " " + report.score.to_string() + "/100",
+    "ReviewProof " + report.verdict + " " + report.score.to_string() + "/100",
   )
   println("package=" + report.package_name)
   println("doc-proof=" + proof.verdict)
   println("identity-proof=" + identity_report.verdict)
+  println("review-proof=" + review.verdict)
 }

@@ -1,5 +1,5 @@
 import {
-  "WB-ai-nb/docproof-harbor" @harborcheck,
+  "WB-ai-nb/reviewproof-kit" @reviewproof,
 }
 
 pkgtype(kind: "executable")

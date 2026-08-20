@@ -1,5 +1,27 @@
 # API Notes
 
+## Review Feedback Model
+
+`review_feedback_response` is the main boundary for resubmission after an overlap or duplicate-scope review notice.
+
+Important types:
+
+- `PriorWork`: one related package or prior project, including package id, version, repository, license, overlap scope and relation.
+- `ExtensionEvidence`: one implemented differentiator, with implementation file, proof material and user value.
+- `ReviewFeedback`: the review notice, applicant package, repository, related prior work, relation statement, extension evidence and deadline.
+- `ReviewResponse`: verdict, score, overlap risk, implemented extension count and reviewer-facing findings.
+
+## Review Feedback Functions
+
+- `review_feedback_response(feedback)` checks whether a resubmission has prior-work disclosure, a relation statement and enough implemented differentiators.
+- `review_feedback_markdown(feedback)` renders a resubmission brief for README, proposal or reviewer replies.
+- `example_review_feedback()` returns this project's concrete correction case for the `EJJ-ai-nb/harborcheck` overlap feedback.
+
+Verdicts:
+
+- `resubmit-ready`: related prior work is disclosed, the relation is explained and at least three implemented differentiators have evidence.
+- `needs-remediation`: the resubmission still lacks disclosure, relation explanation or implemented evidence.
+
 ## Doc Proof Model
 
 `doc_proof` is the main boundary for README example verification and open-source provenance proof.
@@ -26,7 +48,7 @@ Verdicts:
 
 ## Snapshot Audit Model
 
-`ProjectSnapshot` is the auxiliary submission-material boundary. A caller can collect repository files with any external tool, then pass their contents to HarborCheck without giving the library file-system or network access.
+`ProjectSnapshot` is the auxiliary submission-material boundary. A caller can collect repository files with any external tool, then pass their contents to ReviewProof without giving the library file-system or network access.
 
 Important fields:
 

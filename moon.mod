@@ -9,9 +9,9 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "WB-ai-nb/docproof-harbor"
+name = "WB-ai-nb/reviewproof-kit"
 
-version = "0.1.2"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -19,8 +19,8 @@ repository = "https://github.com/WB-ai-nb/harborcheck.git"
 
 license = "MIT"
 
-keywords = [ "docs", "examples", "provenance", "license", "mooncakes" ]
+keywords = [ "review", "resubmission", "provenance", "license", "mooncakes" ]
 
 preferred_target = "wasm"
 
-description = "MoonBit-native README example verifier and open-source provenance proof toolkit"
+description = "MoonBit-native review feedback, overlap disclosure and resubmission proof toolkit"

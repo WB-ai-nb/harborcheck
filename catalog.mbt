@@ -376,7 +376,7 @@ pub fn find_rule(id : String) -> RuleSpec? {
 ///|
 pub fn rule_catalog_markdown() -> String {
   let out = StringBuilder()
-  out.write_string("# HarborCheck Rule Catalog\n\n")
+  out.write_string("# ReviewProof Rule Catalog\n\n")
   for spec in rule_catalog() {
     out.write_string("- `" + spec.id + "` ")
     out.write_string("(" + kind_text(spec.kind) + ", ")

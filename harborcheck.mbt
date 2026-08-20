@@ -1,5 +1,5 @@
 ///|
-/// Run the default HarborCheck audit over a project snapshot.
+/// Run the default ReviewProof audit over a project snapshot.
 pub fn audit(snapshot : ProjectSnapshot) -> AuditReport {
   run_audit(snapshot)
 }

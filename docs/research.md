@@ -1,36 +1,40 @@
 # Research Notes
 
-Date: 2026-08-18
+Date: 2026-08-20
 
 ## Mooncakes Search
 
-Checked `https://mooncakes.io/api/v0/modules`.
+Checked Mooncakes package manifests for the project and the overlap target named in the initial-review notice.
 
-- The short keyword `harborcheck` is no longer unique on Mooncakes.
-- Exact final package name `WB-ai-nb/docproof-harbor` before final publication: 0.
+- The short keyword `harborcheck` is not unique on Mooncakes.
+- The official review notice identified `EJJ-ai-nb/harborcheck@0.1.2` as highly overlapping with the old HarborCheck submission.
+- `EJJ-ai-nb/harborcheck` is treated as related prior work and disclosed in README, SUBMISSION and `docs/review-response.md`.
+- New package name selected for the corrected scope: `WB-ai-nb/reviewproof-kit`.
 
-Closest keyword groups found in Mooncakes:
+## Related Prior Work
 
-- `audit`: packages tend to focus on audit rules, module checks or domain-specific validation.
-- `release`: packages tend to focus on versioning, publish flow or release automation.
-- `mooncakes`: packages include protocol helpers, examples or package workflow utilities.
+- Package: `EJJ-ai-nb/harborcheck`
+- Repository: `https://github.com/EJJ-ai-nb/harborcheck.git`
+- License: MIT
+- Overlap scope: README example verification, provenance notes and Mooncakes release checklist ideas.
+
+This project does not claim the overlapping HarborCheck-style checklist as the new contribution.
 
 ## Differentiation
 
-HarborCheck is not a general release automation CLI, package publisher, repository crawler, TOML parser, YAML parser or full Markdown parser.
+ReviewProof is not a general release automation CLI, package publisher, repository crawler, TOML parser, YAML parser, full Markdown parser or another same-scope HarborCheck clone.
 
-HarborCheck now focuses on one primary boundary: documentation and provenance proof for MoonBit packages. It validates evidence that is easy to miss during review:
+ReviewProof now focuses on one primary boundary: review-feedback correction and resubmission proof for MoonBit hackathon packages. It validates evidence that is easy to miss after an initial rejection:
 
-- fenced README / docs code blocks;
-- MoonBit runnable example signals;
-- owned code records;
-- third-party source URL records;
-- license clarity for code, data and assets;
-- Markdown proof reports for maintainers;
-- auxiliary checklist checks for CI, tests, examples and Mooncakes metadata.
+- related prior-work disclosure;
+- overlap scope and license statement;
+- relation statement between this project and the similar package;
+- implemented differentiators with code, tests and documentation evidence;
+- reviewer-facing Markdown correction brief;
+- auxiliary README example, identity and Mooncakes evidence.
 
-This keeps HarborCheck complementary to packages that automate releases or inspect modules. The reusable value is in proving that documentation examples and source records are reviewable, not in taking over the publish process.
+This keeps ReviewProof complementary to packages that inspect README examples or package release materials. The reusable value is in proving that a resubmission has handled overlap feedback honestly and concretely.
 
 ## Naming Decision
 
-The public package name `WB-ai-nb/docproof-harbor` is used for the final submission so the Mooncakes identity stays unique. The project name `HarborCheck` is retained in the README and examples, but the meaning is narrowed: checking whether the materials entering a MoonBit project harbor have reproducible examples and clear provenance.
+The public package name `WB-ai-nb/reviewproof-kit` is used for the corrected submission. The GitHub repository remains `WB-ai-nb/harborcheck` because it already contains the traceable development history, but the README, proposal, Mooncakes package name and public API now make the corrected ReviewProof boundary explicit.

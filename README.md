@@ -1,56 +1,41 @@
-# HarborCheck
+# ReviewProof
 
-HarborCheck 是一个 MoonBit 原生的 README 示例验证与开源来源证明工具包。它把文档里的 MoonBit 代码块、可运行示例、第三方来源记录、许可证说明和项目快照整理成可测试的数据模型，帮助维护者证明“文档能复现、来源可追踪、许可证说得清楚”。
+ReviewProof 是一个 MoonBit 原生的初审反馈复核与补正证明工具包。它把“驳回通知、相似 Mooncakes 包、关系说明、新增差异功能、补正证据和复审材料”建模成可测试的数据结构，帮助参赛者把复审材料写清楚、测得动、查得到。
+
+## 初审反馈处理说明
+
+本项目 0.1.x 曾以 HarborCheck 名义提交，官方初审反馈指出其与已有 Mooncakes 项目 `EJJ-ai-nb/harborcheck@0.1.2` 高度重叠，且申报书未说明扩展关系。
+
+0.2.0 起，本项目按反馈完成补正：
+
+- 公开承认并记录相关先行项目：`EJJ-ai-nb/harborcheck`，许可证 MIT；
+- 不再把通用 README 示例检查、来源证明和发布清单检查作为唯一创新点；
+- 新增 `ReviewFeedback`、`PriorWork`、`ExtensionEvidence` 和 `ReviewResponse`；
+- 新增复审补正报告生成：`review_feedback_response` / `review_feedback_markdown`；
+- 新增测试覆盖“缺少关系说明会失败”和“补齐差异证据后可复审”两条核心路径；
+- 申报书、研究说明和复审说明已明确写出与相似项目的关系和差异。
 
 ## 解决什么问题
 
-很多 MoonBit 项目的风险不是只有构建失败，还包括 README 示例无法复现、文档中的命令和源码状态不一致、测试数据或素材来源没有说明、许可证边界不清楚。HarborCheck 的重点是把这些证据变成 MoonBit 可检查的报告，而不是替代发布平台或自动发布工具。
-
-## 项目边界
-
-HarborCheck 现在主打三个能力：
-
-- 文档示例证明：提取 README / docs 中的 fenced code block，识别 MoonBit 示例是否具备可运行形态；
-- 来源证明：记录自有代码、第三方代码、数据集、素材和生成文本的来源、许可证和说明，输出合规风险；
-- 身份一致性证明：检查申报书、GitHub 仓库、`moon.mod`、Mooncakes 包名和 git 提交身份是否使用同一套申请人信息。
-
-项目仍保留 `audit` 快照检查，作为附属的提交材料清单能力，用来确认 README、CI、测试、示例、许可证和 Mooncakes 元数据是否完整。
+黑客松项目被驳回时，常见问题不是代码完全不能跑，而是材料没有解释清楚：项目是否与已有包重复、参考了谁、许可证是否合规、新增工作到底在哪里、复审时应该提交哪些证据。ReviewProof 的边界就是把这些复审证据变成 MoonBit 可检查、可导出的报告。
 
 ## 安装方式
 
 ```bash
-moon add WB-ai-nb/docproof-harbor
+moon add WB-ai-nb/reviewproof-kit
 ```
 
-Mooncakes 包名：`WB-ai-nb/docproof-harbor`
+Mooncakes 包名：`WB-ai-nb/reviewproof-kit`
 
 ## 最小使用示例
 
-````moonbit
+```moonbit
 test {
-  let markdown =
-    #|# Usage
-    #|
-    #|```moonbit
-    #|fn main {
-    #|  println("verified")
-    #|}
-    #|```
-    #|
-  let report = @harborcheck.doc_proof(
-    markdown,
-    [
-      @harborcheck.SourceEvidence(
-        name="HarborCheck source",
-        kind=@harborcheck.OwnedCode,
-        license="MIT",
-        note="Original MoonBit implementation by the project applicant",
-      ),
-    ],
-  )
-  inspect(report.verdict, content="ready")
+  let feedback = @reviewproof.example_review_feedback()
+  let response = @reviewproof.review_feedback_response(feedback)
+  inspect(response.verdict, content="resubmit-ready")
 }
-````
+```
 
 完整示例位于 `examples/basic`：
 
@@ -64,55 +49,41 @@ CLI smoke 入口位于 `cmd/main`：
 moon run cmd/main
 ```
 
-## 本地运行方式
+正常输出包含：
 
-```bash
-moon check
-moon build
-moon test
-moon run examples/basic
-moon run cmd/main
-moon publish --dry-run
+```text
+review-proof=resubmit-ready
 ```
 
-## API 与核心功能
+## 核心 API
 
-- `extract_doc_snippets(markdown)`：提取 Markdown 代码块并标注语言、序号和可运行信号；
-- `SourceEvidence(...)`：记录自有代码、第三方代码、数据、素材或生成文本的来源证明；
-- `doc_proof(markdown, sources)`：生成文档示例与来源证明报告；
-- `doc_proof_markdown(markdown, sources)` / `DocProofReport::to_markdown()`：导出 Markdown 证明报告；
-- `SubmissionIdentity(...)`：定义申报材料、GitHub 和 Mooncakes 应统一使用的身份；
-- `acceptance_identity_report(identity, snapshot, submission_text)`：生成身份一致性报告；
-- `acceptance_identity_markdown(identity, snapshot, submission_text)`：导出身份一致性 Markdown 证明；
-- `ProjectSnapshot(...)`：描述一个项目的提交材料快照；
-- `parse_manifest(text)`：从 `moon.mod` 文本中提取包名、版本、仓库、许可证和描述；
-- `snapshot_from_bundle(text)`：解析 `--- file: path` 分隔的仓库快照文本；
-- `audit(snapshot)`：对 README、CI、测试、示例、许可证和 Mooncakes 元数据做附属清单检查；
-- `audit_markdown(snapshot)` / `audit_json(snapshot)`：导出提交材料检查报告；
-- `release_checklist(snapshot)`：导出阻塞项和修复步骤。
+- `PriorWork(...)`：记录相似或先行 Mooncakes 项目、版本、仓库、许可证、重叠范围和关系说明；
+- `ExtensionEvidence(...)`：记录本项目新增功能、实现文件、证明材料、用户价值和完成状态；
+- `ReviewFeedback(...)`：汇总驳回通知、申报包、仓库、先行项目、关系说明和补正截止时间；
+- `review_feedback_response(feedback)`：生成复审状态、得分、重叠风险和检查项；
+- `review_feedback_markdown(feedback)`：导出复审补正说明，可粘贴到申报材料；
+- `example_review_feedback()`：内置本项目针对 `EJJ-ai-nb/harborcheck` 初审反馈的补正样例；
+- `doc_proof(...)`、`acceptance_identity_report(...)`、`audit(...)`：保留为辅助证据能力，用于证明 README 示例、来源、身份和基础验收材料。
 
 ## 支持范围
 
-- README / docs 中 Markdown 代码块提取；
-- MoonBit 示例可运行形态识别；
-- 自有代码、第三方代码、数据集、素材、生成文本的来源证明建模；
-- 申报身份、仓库 owner、模块 namespace、Mooncakes owner、包名和 git 提交身份一致性检查；
-- 许可证信号检查，支持常见 OSI 许可证和开放素材许可证；
-- MoonBit 包配置字段检查：`name`、`version`、`readme`、`repository`、`license`、`description`；
-- CI、测试、示例、维护记录和 Mooncakes 发布元数据清单检查；
-- Markdown 和 JSON 风格的报告导出。
+- 初审或复审反馈文本建模；
+- 相似 Mooncakes 包和许可证关系记录；
+- 项目差异化功能证据矩阵；
+- 复审补正 Markdown 报告生成；
+- 申报身份、仓库、Mooncakes 包名一致性检查；
+- README 示例和来源证明作为辅助证据；
+- CI、测试、示例、发布状态作为辅助验收清单。
 
 ## 暂不支持范围
 
-- 不直接联网访问 GitHub、Mooncakes 或本地文件系统；
-- 不替代 `moon check`、`moon build`、`moon test` 的真实执行结果；
-- 不自动执行 README 里的任意命令；
-- 不执行 `moon login` 或 `moon publish`；
-- 不做通用 Markdown 语法解析，只处理开源证明所需的 fenced code block 和证据字段。
+- 不自动联网搜索所有 Mooncakes 包；
+- 不替代人工判断项目是否重复；
+- 不自动修改报名问卷；
+- 不执行任意 README 命令；
+- 不把已有项目的通用功能包装成新项目创新点。
 
-## 测试与验收命令
-
-当前项目包含黑盒测试、白盒测试、README 示例证明测试、来源证明风险测试、示例 smoke 和 CLI smoke。验收前建议执行：
+## 本地验证
 
 ```bash
 moon check --deny-warn
@@ -121,38 +92,29 @@ moon test --deny-warn
 moon fmt --check
 moon run examples/basic
 moon run cmd/main
-moon publish --dry-run
+moon package --list
 ```
 
 ## 开源许可证和第三方说明
 
-HarborCheck 使用 MIT License。项目为原创 MoonBit 实现，不移植第三方源码，不包含外部图片、音频、字体或私有素材。运行时仅依赖 MoonBit 标准核心库。
+ReviewProof 使用 MIT License。仓库未引入第三方源码文件、图片、音频、字体或私有素材。`EJJ-ai-nb/harborcheck` 被记录为评审反馈指出的相关先行项目和对比对象；本项目不把与其重叠的通用检查能力作为新增创新点，0.2.0 的新增边界是复审反馈复核、关系披露、差异证据矩阵和补正报告生成。
 
 ## Mooncakes 发布
 
-发布命令：
-
-```bash
-moon login
-moon publish --dry-run
-moon publish
-```
-
-发布后检查：
-
 ```text
-https://mooncakes.io/docs/WB-ai-nb/docproof-harbor
-https://mooncakes.io/api/v0/manifest/WB-ai-nb/docproof-harbor
+https://mooncakes.io/docs/WB-ai-nb/reviewproof-kit
+https://mooncakes.io/api/v0/manifest/WB-ai-nb/reviewproof-kit
 ```
 
 ## 维护资料
 
-- `CHANGELOG.md`：版本发布记录；
-- `SUBMISSION.md`：项目申报书；
+- `SUBMISSION.md`：补正后的项目申报书；
+- `docs/review-response.md`：可用于回复初审驳回的复审补正说明；
 - `docs/API.md`：API 说明；
 - `docs/design.md`：设计说明；
-- `docs/research.md`：选题调研与差异化；
+- `docs/research.md`：查重和差异化说明；
 - `docs/issues.md`：Issue 记录；
 - `docs/test-record.md`：测试记录；
-- `docs/release-checklist.md`：发布检查清单。
-- `FINAL_ACCEPTANCE.md`：最终验收链接、Dashboard 账号说明和验收证据。
+- `docs/release-checklist.md`：发布检查清单；
+- `CHANGELOG.md`：版本发布记录；
+- `FINAL_ACCEPTANCE.md`：最终验收链接和证据。

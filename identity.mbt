@@ -171,7 +171,7 @@ pub fn IdentityReport::has_mismatch(self : IdentityReport) -> Bool {
 ///|
 pub fn IdentityReport::to_markdown(self : IdentityReport) -> String {
   let out = StringBuilder()
-  out.write_string("# HarborCheck Identity Proof\n\n")
+  out.write_string("# ReviewProof Identity Proof\n\n")
   out.write_string("- Verdict: " + self.verdict + "\n")
   out.write_string("- Score: " + self.score.to_string() + "/100\n")
   out.write_string("- GitHub owner: " + self.canonical.github_owner + "\n")
