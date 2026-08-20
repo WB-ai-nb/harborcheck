@@ -17,6 +17,8 @@
 
 因此 0.2.0 起，本项目不再以“通用 README 示例验证与开源来源证明工具”作为唯一申报重点，而是调整为“初审反馈复核与补正证明工具包”。`EJJ-ai-nb/harborcheck` 被明确列为相关先行项目和对比对象，重叠的基础检查能力仅作为辅助输入和兼容能力，不作为本次新增创新点。
 
+仓库路径仍保留为 `https://github.com/WB-ai-nb/harborcheck`，原因是保留比赛期间连续提交记录、CI 记录和历史链接，避免重新建仓导致开发过程不可追踪。正式申报名称、Mooncakes 包名、README、API 和说明文档均以 ReviewProof / `WB-ai-nb/reviewproof-kit` 为准。
+
 ## 项目简介
 
 ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项目被指出“与已有包重叠、关系说明不足、补正材料不清楚”时的复审准备问题。它用 MoonBit 数据模型记录驳回通知、相似项目、许可证、重叠范围、新增功能、证明文件、复审截止时间、证据档案、补正时间线和风险关闭情况，并输出可提交的 Markdown 补正说明。
@@ -30,9 +32,11 @@ ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项�
 - `review_feedback_response` / `review_feedback_markdown`：生成可复查、可粘贴的复审补正报告；
 - `DossierProfile` / `DossierEvidence` / `DossierRisk`：记录申报身份、证据矩阵、时间线和风险关闭情况；
 - `resubmission_dossier` / `resubmission_dossier_markdown`：生成可提交的复审证据档案；
+- `BoundaryMatrix` / `BoundaryReport`：把先行项目重叠、辅助兼容能力、ReviewProof 新贡献和明确不做的能力分开记录；
+- `boundary_matrix_markdown`：导出非重复边界证明，说明仓库名保留原因和本项目独立边界；
 - `example_review_feedback`：内置针对本次 `EJJ-ai-nb/harborcheck` 重叠反馈的补正样例；
 - 新增测试覆盖“缺少先行项目说明会失败”“补齐差异证据后可复审”“缺少 dossier 证据会失败”和“高风险未关闭会失败”；
-- 有效 MoonBit 代码规模：当前本地统计 4,470 行，达到黑客松 4k+ 参考规模；
+- 有效 MoonBit 代码规模：当前本地统计 5,024 行，达到黑客松 4k+ 参考规模；
 - 新增 `docs/review-response.md`，直接说明与相似项目关系及本次独立贡献。
 
 ## 与 EJJ-ai-nb/harborcheck 的关系
@@ -40,7 +44,7 @@ ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项�
 相关先行项目：`EJJ-ai-nb/harborcheck`  
 Mooncakes 版本：官方反馈提到 `0.1.2`，当前线上可查到后续版本  
 许可证：MIT  
-关系说明：本项目承认旧 HarborCheck 范围与该项目存在高度重叠。补正后的 ReviewProof 不再重复申报通用项目清单审计能力，而是新增“评审反馈结构化、重叠项目披露、扩展证据矩阵、复审补正报告生成”的 MoonBit 实现。
+关系说明：本项目承认旧 HarborCheck 范围与该项目存在高度重叠。补正后的 ReviewProof 不再重复申报通用项目清单审计能力，而是新增“评审反馈结构化、重叠项目披露、扩展证据矩阵、复审补正报告生成、复审证据档案生成、非重复边界证明”的 MoonBit 实现。
 
 ## 技术路线
 
@@ -58,7 +62,7 @@ moon run cmd/main
 moon package --list
 ```
 
-`moon run cmd/main` 应输出 `review-proof=resubmit-ready` 和 `dossier=dossier-ready`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性、复审反馈补正模型和复审证据档案模型。
+`moon run cmd/main` 应输出 `review-proof=resubmit-ready`、`dossier=dossier-ready` 和 `boundary=distinct`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性、复审反馈补正模型、复审证据档案模型和非重复边界矩阵。
 
 ## 开源与合规说明
 

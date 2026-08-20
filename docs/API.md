@@ -48,6 +48,29 @@ Verdicts:
 - `dossier-ready`: all required evidence is complete, high risks are closed and the score is at least 90.
 - `needs-dossier-work`: required evidence, relation material or risk closure is still missing.
 
+## Non-Duplication Boundary Model
+
+`boundary_matrix_report` is the anti-repeat-submission boundary added in 0.3.1. It makes the project's relationship to a named prior package explicit enough for review materials and CI output.
+
+Important types:
+
+- `BoundaryRole`: `RelatedPriorWork`, `AuxiliaryCompatibility`, `NewContribution` or `OutOfScope`.
+- `BoundaryItem`: one claim row with role, related package, implementation, proof and reviewer note.
+- `BoundaryMatrix`: project, package, repository, related prior work, repository-name note and boundary rows.
+- `BoundaryReport`: verdict, score, duplicate risk, contribution counts and findings.
+
+Functions:
+
+- `example_boundary_matrix()` returns this project's concrete non-duplication matrix.
+- `boundary_matrix_report(matrix)` checks that related prior work is named and at least three new contribution rows have implementation and proof.
+- `boundary_matrix_markdown(matrix)` renders reviewer-facing proof that the corrected project is not a same-scope HarborCheck clone.
+- `boundary_summary_line(report)` returns a compact smoke-test line such as `boundary=distinct`.
+
+Verdicts:
+
+- `distinct`: prior work is disclosed, the repository name is explained, and enough implemented new contributions are documented.
+- `boundary-risk`: the matrix still looks like a rename, lacks proof, or fails to separate overlap from new work.
+
 ## Doc Proof Model
 
 `doc_proof` is the main boundary for README example verification and open-source provenance proof.

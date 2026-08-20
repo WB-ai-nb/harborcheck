@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1 - 2026-08-20
+
+- Added `BoundaryRole`, `BoundaryItem`, `BoundaryMatrix`, `BoundaryFinding` and `BoundaryReport`.
+- Added `boundary_matrix_report`, `boundary_matrix_markdown`, `boundary_summary_line` and `example_boundary_matrix`.
+- Added CLI and example output for `boundary=distinct`.
+- Added tests for a passing non-duplication boundary and an unsupported new claim.
+- Documented why the GitHub repository path still contains `harborcheck`: it preserves contest-period traceability, while the submitted package and API are ReviewProof.
+- Reached 5,024 effective MoonBit source lines.
+
 ## 0.3.0 - 2026-08-20
 
 - Added `DossierEvidence`, `DossierTimelineEvent`, `DossierRisk`, `DossierProfile`, `DossierReport` and related constructors.

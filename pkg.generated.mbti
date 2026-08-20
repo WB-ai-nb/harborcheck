@@ -16,6 +16,12 @@ pub fn audit_json(ProjectSnapshot) -> String
 
 pub fn audit_markdown(ProjectSnapshot) -> String
 
+pub fn boundary_matrix_markdown(BoundaryMatrix) -> String
+
+pub fn boundary_matrix_report(BoundaryMatrix) -> BoundaryReport
+
+pub fn boundary_summary_line(BoundaryReport) -> String
+
 pub fn catalog_size() -> Int
 
 pub fn doc_proof(String, Array[SourceEvidence]) -> DocProofReport
@@ -27,6 +33,8 @@ pub fn dossier_profile_from_review(ReviewFeedback) -> DossierProfile
 pub fn dossier_summary_line(DossierReport) -> String
 
 pub fn evidence_table_markdown(Array[DossierEvidence]) -> String
+
+pub fn example_boundary_matrix() -> BoundaryMatrix
 
 pub fn example_dossier_profile() -> DossierProfile
 
@@ -103,6 +111,57 @@ pub fn AuditReport::repair_steps(Self) -> Array[RepairStep]
 pub fn AuditReport::to_json(Self) -> String
 pub fn AuditReport::to_markdown(Self) -> String
 pub fn AuditReport::to_release_checklist(Self) -> String
+
+pub(all) struct BoundaryFinding {
+  id : String
+  severity : Severity
+  title : String
+  detail : String
+  action : String
+  evidence : String
+  penalty : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BoundaryItem {
+  id : String
+  claim : String
+  role : BoundaryRole
+  related_package : String
+  implementation : String
+  proof : String
+  reviewer_note : String
+} derive(Eq, @debug.Debug)
+pub fn BoundaryItem::BoundaryItem(id? : String, claim? : String, role? : BoundaryRole, related_package? : String, implementation? : String, proof? : String, reviewer_note? : String) -> Self
+
+pub(all) struct BoundaryMatrix {
+  project_title : String
+  package_name : String
+  repository : String
+  related_prior_work : String
+  repository_name_note : String
+  items : Array[BoundaryItem]
+} derive(Eq, @debug.Debug)
+pub fn BoundaryMatrix::BoundaryMatrix(project_title? : String, package_name? : String, repository? : String, related_prior_work? : String, repository_name_note? : String, items? : Array[BoundaryItem]) -> Self
+
+pub(all) struct BoundaryReport {
+  verdict : String
+  score : Int
+  duplicate_risk : String
+  new_contribution_count : Int
+  auxiliary_count : Int
+  related_count : Int
+  out_of_scope_count : Int
+  incomplete_new_count : Int
+  findings : Array[BoundaryFinding]
+} derive(Eq, @debug.Debug)
+pub fn BoundaryReport::to_markdown(Self, BoundaryMatrix) -> String
+
+pub(all) enum BoundaryRole {
+  RelatedPriorWork
+  AuxiliaryCompatibility
+  NewContribution
+  OutOfScope
+} derive(Eq, @debug.Debug)
 
 pub(all) enum CheckKind {
   PackageConfig

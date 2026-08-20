@@ -53,3 +53,9 @@
 - Problem: A corrected proposal needs more than a short response; reviewers need proof paths, a traceable timeline and risk closure.
 - Decision: Add dossier records, dossier scoring, Markdown exports and tests for missing evidence and unresolved high risk.
 - Status: Implemented in 0.3.0.
+
+## HC-010 Non-Duplication Boundary Matrix
+
+- Problem: The repository path still contains harborcheck for history, which could confuse reviewers even after the package and API were corrected.
+- Decision: Add `BoundaryMatrix` and `BoundaryReport` to explicitly separate prior-work overlap, auxiliary compatibility, new contribution and out-of-scope claims.
+- Status: Implemented in 0.3.1.

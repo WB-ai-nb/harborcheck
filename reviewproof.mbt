@@ -245,7 +245,7 @@ pub fn example_review_feedback() -> ReviewFeedback {
         relation="public related prior work, not the new claim of originality",
       ),
     ],
-    relation_statement="EJJ-ai-nb/harborcheck is treated as related prior work for the overlapping HarborCheck-style checklist. ReviewProof's resubmission scope is the review-feedback model, overlap disclosure, extension evidence matrix and reviewer-facing correction brief.",
+    relation_statement="EJJ-ai-nb/harborcheck is treated as related prior work for the overlapping HarborCheck-style checklist. ReviewProof's resubmission scope is the review-feedback model, overlap disclosure, extension evidence matrix, reviewer-facing correction brief, dossier proof and non-duplication boundary matrix.",
     extension_evidence=[
       ExtensionEvidence(
         feature="Review feedback model",
@@ -273,6 +273,20 @@ pub fn example_review_feedback() -> ReviewFeedback {
         implementation="ReviewResponse::to_markdown",
         proof="cmd/main smoke output",
         value="Generates a concise correction note for the application form.",
+        implemented=true,
+      ),
+      ExtensionEvidence(
+        feature="Resubmission evidence dossier",
+        implementation="dossier.mbt DossierProfile and DossierReport",
+        proof="moon test dossier cases",
+        value="Records proof paths, correction timeline and risk closure for reviewers.",
+        implemented=true,
+      ),
+      ExtensionEvidence(
+        feature="Non-duplication boundary matrix",
+        implementation="boundary.mbt BoundaryMatrix and BoundaryReport",
+        proof="moon test boundary cases",
+        value="Separates related prior work, auxiliary compatibility and new ReviewProof contributions.",
         implemented=true,
       ),
     ],

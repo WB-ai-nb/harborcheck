@@ -4,7 +4,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     name="ReviewProof",
     moon_mod=(
       #|name = "WB-ai-nb/reviewproof-kit"
-      #|version = "0.3.0"
+      #|version = "0.3.1"
       #|readme = "README.md"
       #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
       #|license = "MIT"
@@ -88,8 +88,8 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       "moon check", "moon build", "moon test", "moon run examples/basic", "moon run cmd/main",
       "moon publish --dry-run",
     ],
-    changelog="# Changelog\n\n## 0.3.0\n\nAdded resubmission dossier proof model.",
-    design_notes="# Design\n\nPure MoonBit review feedback, prior work disclosure, resubmission dossier and proof rules.",
+    changelog="# Changelog\n\n## 0.3.1\n\nAdded non-duplication boundary matrix.",
+    design_notes="# Design\n\nPure MoonBit review feedback, prior work disclosure, resubmission dossier, non-duplication boundary and proof rules.",
     issue_notes="# Issues\n\n- Verify README snippets.\n- Track source provenance.\n- Keep CI smoke tests reproducible.",
     commit_count=10,
     repository_public=true,

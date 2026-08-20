@@ -39,6 +39,9 @@ fn main {
   let dossier = @reviewproof.resubmission_dossier(
     @reviewproof.example_dossier_profile(),
   )
+  let boundary = @reviewproof.boundary_matrix_report(
+    @reviewproof.example_boundary_matrix(),
+  )
   println(
     "ReviewProof " + report.verdict + " " + report.score.to_string() + "/100",
   )
@@ -47,4 +50,5 @@ fn main {
   println("identity-proof=" + identity_report.verdict)
   println("review-proof=" + review.verdict)
   println(@reviewproof.dossier_summary_line(dossier))
+  println(@reviewproof.boundary_summary_line(boundary))
 }

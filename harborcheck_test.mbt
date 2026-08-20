@@ -337,7 +337,7 @@ test "review feedback accepts implemented differentiation matrix" {
   let response = @reviewproof.review_feedback_response(feedback)
   @test.assert_eq(response.verdict, "resubmit-ready")
   @test.assert_eq(response.ready_to_resubmit, true)
-  @test.assert_eq(response.implemented_extension_count, 4)
+  @test.assert_eq(response.implemented_extension_count, 6)
   let markdown = response.to_markdown(feedback)
   assert_true(markdown.contains("# ReviewProof Resubmission Brief"))
   assert_true(markdown.contains("EJJ-ai-nb/harborcheck"))
@@ -527,4 +527,53 @@ test "dossier markdown tables expose evidence risk and timeline ids" {
       "review committee",
     ),
   )
+}
+
+///|
+test "non duplication boundary matrix marks corrected project distinct" {
+  let matrix = @reviewproof.example_boundary_matrix()
+  let report = @reviewproof.boundary_matrix_report(matrix)
+  @test.assert_eq(report.verdict, "distinct")
+  @test.assert_eq(report.duplicate_risk, "low")
+  @test.assert_eq(report.new_contribution_count, 4)
+  @test.assert_eq(report.incomplete_new_count, 0)
+  let summary = @reviewproof.boundary_summary_line(report)
+  assert_true(summary.contains("boundary=distinct"))
+  let markdown = @reviewproof.boundary_matrix_markdown(matrix)
+  assert_true(markdown.contains("Non-Duplication Boundary"))
+  assert_true(markdown.contains("repository path remains harborcheck"))
+  assert_true(markdown.contains("new-contribution"))
+}
+
+///|
+test "non duplication boundary matrix rejects unsupported new claims" {
+  let matrix = @reviewproof.BoundaryMatrix(
+    project_title="ReviewProof",
+    package_name="WB-ai-nb/reviewproof-kit",
+    repository="https://github.com/WB-ai-nb/harborcheck",
+    related_prior_work="EJJ-ai-nb/harborcheck was named as related prior work.",
+    repository_name_note="Repository name is retained for contest traceability.",
+    items=[
+      @reviewproof.BoundaryItem(
+        id="generic-checklist",
+        claim="Generic README and release checklist",
+        role=@reviewproof.AuxiliaryCompatibility,
+        related_package="EJJ-ai-nb/harborcheck",
+        implementation="audit",
+        proof="README.md",
+      ),
+      @reviewproof.BoundaryItem(
+        id="new-claim-without-proof",
+        claim="A new resubmission helper",
+        role=@reviewproof.NewContribution,
+        implementation="",
+        proof="",
+      ),
+    ],
+  )
+  let report = @reviewproof.boundary_matrix_report(matrix)
+  @test.assert_eq(report.verdict, "boundary-risk")
+  @test.assert_eq(report.duplicate_risk, "high")
+  @test.assert_eq(report.incomplete_new_count, 1)
+  assert_true(report.score < 90)
 }

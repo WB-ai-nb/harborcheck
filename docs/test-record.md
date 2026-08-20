@@ -1,5 +1,45 @@
 # Test Record
 
+## 2026-08-20 0.3.1 Non-Duplication Boundary Verification
+
+Environment:
+
+- MoonBit: `moon 0.1.20260819`
+- moonc: `v0.10.9+6e6c44045`
+- Target: default `wasm`
+
+Commands:
+
+```bash
+moon version --all
+moon info
+moon fmt --check
+moon check --deny-warn
+moon build
+moon test --deny-warn
+moon run cmd/main
+moon run examples/basic
+moon package --list
+moon publish --dry-run
+moon publish
+```
+
+Result:
+
+- Effective MoonBit source scale: 5,024 non-empty, non-comment `.mbt` lines outside `_build` and `.git`.
+- `moon info`: passed and generated current package interface files.
+- `moon fmt --check`: passed.
+- `moon check --deny-warn`: passed.
+- `moon build`: passed.
+- `moon test --deny-warn`: 32 tests passed, 0 failed.
+- `cmd/main`: printed package `WB-ai-nb/reviewproof-kit`, `doc-proof=ready`, `identity-proof=consistent`, `review-proof=resubmit-ready`, `dossier=dossier-ready score=100 evidence=9/9 missing=0 risks=0`, and `boundary=distinct score=100 risk=low new=4 incomplete=0`.
+- `examples/basic`: printed `ReviewProof Resubmission Brief`, `ReviewProof Dossier` and `ReviewProof Non-Duplication Boundary`; boundary output explains that the repository path remains `harborcheck` only for contest-period traceability.
+- `moon package --list`: passed and produced `_build/publish/WB-ai-nb-reviewproof-kit-0.3.1.zip`.
+- `moon publish --dry-run`: local package validation passed, extracted package check passed, and the server returned `202 Accepted` with dry-run completed successfully for version `0.3.1`.
+- `moon publish`: local package validation passed, extracted package check passed, and the server returned `200 OK`.
+- Mooncakes online verification: `https://mooncakes.io/api/v0/manifest/WB-ai-nb/reviewproof-kit` returned package `WB-ai-nb/reviewproof-kit`, version `0.3.1`, `has_package=true`, and `build_status=success`.
+- Correction documents: README, SUBMISSION, `docs/review-response.md` and `docs/research.md` explicitly disclose `EJJ-ai-nb/harborcheck` as related prior work, explain the corrected ReviewProof scope, and document the non-duplication boundary.
+
 ## 2026-08-20 0.3.0 Dossier and Scale Verification
 
 Environment:

@@ -49,4 +49,9 @@ fn main {
       @reviewproof.example_dossier_profile(),
     ),
   )
+  println(
+    @reviewproof.boundary_matrix_markdown(
+      @reviewproof.example_boundary_matrix(),
+    ),
+  )
 }

@@ -14,8 +14,9 @@
 - 不再把通用 README 示例验证、来源证明和发布清单检查作为本项目唯一创新点；
 - 新增 MoonBit 实现的初审反馈复核、重叠项目披露、差异证据矩阵和复审补正报告生成能力；
 - 新增 MoonBit 实现的复审证据档案，覆盖证据、时间线和风险关闭情况；
-- 新增可运行测试和 smoke 示例，命令输出包含 `review-proof=resubmit-ready` 与 `dossier=dossier-ready`；
-- 有效 MoonBit 代码当前统计为 4,470 行，满足 4k+ 参考规模。
+- 新增 MoonBit 实现的非重复边界矩阵，说明仓库名保留原因，并区分先行项目重叠、辅助兼容能力和 ReviewProof 新贡献；
+- 新增可运行测试和 smoke 示例，命令输出包含 `review-proof=resubmit-ready`、`dossier=dossier-ready` 与 `boundary=distinct`；
+- 有效 MoonBit 代码当前统计为 5,024 行，满足 4k+ 参考规模。
 
 ## 相关先行项目
 
@@ -36,7 +37,9 @@ ReviewProof 的新增边界不是继续做一个同名通用审计工具，而�
 - `ReviewResponse`：输出复审状态、得分、重叠风险和补正动作；
 - `review_feedback_markdown`：生成可提交的复审补正说明；
 - `DossierProfile`：记录申报身份、证据矩阵、时间线和风险关闭情况；
-- `resubmission_dossier_markdown`：生成可提交的复审证据档案。
+- `resubmission_dossier_markdown`：生成可提交的复审证据档案；
+- `BoundaryMatrix`：把旧范围重叠、辅助兼容、新贡献和不做范围明确拆开；
+- `boundary_matrix_markdown`：生成可提交的非重复边界证明。
 
 ## 复审证据
 
@@ -57,6 +60,7 @@ moon package --list
 ```text
 review-proof=resubmit-ready
 dossier=dossier-ready
+boundary=distinct
 ```
 
 ## 申报口径

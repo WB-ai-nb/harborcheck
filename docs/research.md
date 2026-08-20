@@ -11,6 +11,7 @@ Checked Mooncakes package manifests for the project and the overlap target named
 - `EJJ-ai-nb/harborcheck` is treated as related prior work and disclosed in README, SUBMISSION and `docs/review-response.md`.
 - New package name selected for the corrected scope: `WB-ai-nb/reviewproof-kit`.
 - Version 0.3.0 expands the corrected scope with a MoonBit-native resubmission dossier model rather than returning to the old same-scope checklist.
+- Version 0.3.1 adds a non-duplication boundary matrix so the retained `harborcheck` repository path cannot be mistaken for the old project scope.
 
 ## Related Prior Work
 
@@ -33,6 +34,7 @@ ReviewProof now focuses on one primary boundary: review-feedback correction and 
 - implemented differentiators with code, tests and documentation evidence;
 - reviewer-facing Markdown correction brief;
 - resubmission evidence dossier with proof paths, timeline events and risk closure;
+- non-duplication matrix that separates overlap, auxiliary compatibility, new contribution and out-of-scope rows;
 - auxiliary README example, identity and Mooncakes evidence.
 
 This keeps ReviewProof complementary to packages that inspect README examples or package release materials. The reusable value is in proving that a resubmission has handled overlap feedback honestly and concretely.
