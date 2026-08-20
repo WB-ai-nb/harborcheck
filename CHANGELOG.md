@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 - 2026-08-20
+
+- Added `DossierEvidence`, `DossierTimelineEvent`, `DossierRisk`, `DossierProfile`, `DossierReport` and related constructors.
+- Added `resubmission_dossier`, `resubmission_dossier_markdown`, `dossier_profile_from_review`, `example_dossier_profile` and dossier table exporters.
+- Wired dossier output into `cmd/main` and `examples/basic`.
+- Unified runnable examples and tests to the applicant identity `武步 / 19733880451 / wubu1234@qq.com / WB-ai-nb`.
+- Added tests for complete dossier readiness, missing required evidence, unresolved high risk and dossier Markdown tables.
+- Reached 4,470 effective MoonBit source lines by adding real dossier functionality and tests.
+
 ## 0.2.0 - 2026-08-20
 
 - Repositioned the project from HarborCheck to ReviewProof after initial-review overlap feedback.

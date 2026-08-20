@@ -22,6 +22,14 @@ pub fn doc_proof(String, Array[SourceEvidence]) -> DocProofReport
 
 pub fn doc_proof_markdown(String, Array[SourceEvidence]) -> String
 
+pub fn dossier_profile_from_review(ReviewFeedback) -> DossierProfile
+
+pub fn dossier_summary_line(DossierReport) -> String
+
+pub fn evidence_table_markdown(Array[DossierEvidence]) -> String
+
+pub fn example_dossier_profile() -> DossierProfile
+
 pub fn example_review_feedback() -> ReviewFeedback
 
 pub fn example_snapshot() -> ProjectSnapshot
@@ -44,9 +52,15 @@ pub fn parse_snapshot_bundle(String) -> Array[NamedFile]
 
 pub fn release_checklist(ProjectSnapshot) -> String
 
+pub fn resubmission_dossier(DossierProfile) -> DossierReport
+
+pub fn resubmission_dossier_markdown(DossierProfile) -> String
+
 pub fn review_feedback_markdown(ReviewFeedback) -> String
 
 pub fn review_feedback_response(ReviewFeedback) -> ReviewResponse
+
+pub fn risk_register_markdown(Array[DossierRisk]) -> String
 
 pub fn rule_catalog() -> Array[RuleSpec]
 
@@ -59,6 +73,8 @@ pub fn rules_markdown() -> String
 pub fn snapshot_from_bundle(String, project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
 
 pub fn snapshot_from_files(Array[NamedFile], project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
+
+pub fn timeline_markdown(Array[DossierTimelineEvent]) -> String
 
 // Errors
 
@@ -121,6 +137,82 @@ pub(all) struct DocSnippet {
   runnable : Bool
   label : String
 } derive(Eq, @debug.Debug)
+
+pub(all) struct DossierEvidence {
+  id : String
+  title : String
+  source : String
+  proof_path : String
+  summary : String
+  required : Bool
+  complete : Bool
+} derive(Eq, @debug.Debug)
+pub fn DossierEvidence::DossierEvidence(id? : String, title? : String, source? : String, proof_path? : String, summary? : String, required? : Bool, complete? : Bool) -> Self
+
+pub(all) struct DossierFinding {
+  id : String
+  severity : Severity
+  title : String
+  detail : String
+  action : String
+  evidence : String
+  penalty : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DossierProfile {
+  applicant : String
+  contact : String
+  project_title : String
+  package_name : String
+  repository : String
+  deadline : String
+  review_notice : String
+  relation_statement : String
+  evidence : Array[DossierEvidence]
+  timeline : Array[DossierTimelineEvent]
+  risks : Array[DossierRisk]
+} derive(Eq, @debug.Debug)
+pub fn DossierProfile::DossierProfile(applicant? : String, contact? : String, project_title? : String, package_name? : String, repository? : String, deadline? : String, review_notice? : String, relation_statement? : String, evidence? : Array[DossierEvidence], timeline? : Array[DossierTimelineEvent], risks? : Array[DossierRisk]) -> Self
+
+pub(all) struct DossierReport {
+  verdict : String
+  score : Int
+  ready : Bool
+  evidence_count : Int
+  complete_evidence_count : Int
+  missing_required_count : Int
+  unresolved_risk_count : Int
+  timeline_count : Int
+  action_count : Int
+  sections : Array[DossierSection]
+  actions : Array[String]
+  findings : Array[DossierFinding]
+} derive(Eq, @debug.Debug)
+pub fn DossierReport::to_markdown(Self, DossierProfile) -> String
+
+pub(all) struct DossierRisk {
+  id : String
+  title : String
+  level : String
+  mitigation : String
+  resolved : Bool
+} derive(Eq, @debug.Debug)
+pub fn DossierRisk::DossierRisk(id? : String, title? : String, level? : String, mitigation? : String, resolved? : Bool) -> Self
+
+pub(all) struct DossierSection {
+  title : String
+  body : String
+  evidence_ids : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn DossierSection::DossierSection(title? : String, body? : String, evidence_ids? : Array[String]) -> Self
+
+pub(all) struct DossierTimelineEvent {
+  date : String
+  actor : String
+  action : String
+  evidence_id : String
+} derive(Eq, @debug.Debug)
+pub fn DossierTimelineEvent::DossierTimelineEvent(date? : String, actor? : String, action? : String, evidence_id? : String) -> Self
 
 pub(all) struct ExtensionEvidence {
   feature : String

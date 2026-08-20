@@ -19,7 +19,7 @@
 
 ## 项目简介
 
-ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项目被指出“与已有包重叠、关系说明不足、补正材料不清楚”时的复审准备问题。它用 MoonBit 数据模型记录驳回通知、相似项目、许可证、重叠范围、新增功能、证明文件和复审截止时间，并输出可提交的 Markdown 补正说明。
+ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项目被指出“与已有包重叠、关系说明不足、补正材料不清楚”时的复审准备问题。它用 MoonBit 数据模型记录驳回通知、相似项目、许可证、重叠范围、新增功能、证明文件、复审截止时间、证据档案、补正时间线和风险关闭情况，并输出可提交的 Markdown 补正说明。
 
 ## 本次新增内容
 
@@ -28,8 +28,11 @@ ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项�
 - `ReviewFeedback`：建模初审反馈、申报包、仓库、相关先行项目和复审截止时间；
 - `ReviewResponse`：生成复审状态、得分、重叠风险、检查项和补正动作；
 - `review_feedback_response` / `review_feedback_markdown`：生成可复查、可粘贴的复审补正报告；
+- `DossierProfile` / `DossierEvidence` / `DossierRisk`：记录申报身份、证据矩阵、时间线和风险关闭情况；
+- `resubmission_dossier` / `resubmission_dossier_markdown`：生成可提交的复审证据档案；
 - `example_review_feedback`：内置针对本次 `EJJ-ai-nb/harborcheck` 重叠反馈的补正样例；
-- 新增测试覆盖“缺少先行项目说明会失败”和“补齐差异证据后可复审”；
+- 新增测试覆盖“缺少先行项目说明会失败”“补齐差异证据后可复审”“缺少 dossier 证据会失败”和“高风险未关闭会失败”；
+- 有效 MoonBit 代码规模：当前本地统计 4,470 行，达到黑客松 4k+ 参考规模；
 - 新增 `docs/review-response.md`，直接说明与相似项目关系及本次独立贡献。
 
 ## 与 EJJ-ai-nb/harborcheck 的关系
@@ -55,7 +58,7 @@ moon run cmd/main
 moon package --list
 ```
 
-`moon run cmd/main` 应输出 `review-proof=resubmit-ready`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性，以及复审反馈补正模型。
+`moon run cmd/main` 应输出 `review-proof=resubmit-ready` 和 `dossier=dossier-ready`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性、复审反馈补正模型和复审证据档案模型。
 
 ## 开源与合规说明
 

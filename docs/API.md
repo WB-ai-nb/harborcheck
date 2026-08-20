@@ -22,6 +22,32 @@ Verdicts:
 - `resubmit-ready`: related prior work is disclosed, the relation is explained and at least three implemented differentiators have evidence.
 - `needs-remediation`: the resubmission still lacks disclosure, relation explanation or implemented evidence.
 
+## Resubmission Dossier Model
+
+`resubmission_dossier` is the reviewer-facing evidence dossier boundary added in 0.3.0. It checks whether a corrected submission has enough proof to support a second review after overlap feedback.
+
+Important types:
+
+- `DossierEvidence`: one proof record with id, title, source, proof path, summary, required flag and completion state.
+- `DossierTimelineEvent`: one dated correction step linked to an evidence id.
+- `DossierRisk`: one overlap, renaming-only or material-gap risk with mitigation and resolved state.
+- `DossierProfile`: applicant, contact, project, package, repository, deadline, review notice, relation statement, evidence, timeline and risks.
+- `DossierReport`: verdict, score, readiness, counts, sections, actions and findings.
+
+## Resubmission Dossier Functions
+
+- `dossier_profile_from_review(feedback)` converts a `ReviewFeedback` record into a dossier profile.
+- `example_dossier_profile()` returns this project's concrete dossier for the corrected `WB-ai-nb/reviewproof-kit` submission.
+- `resubmission_dossier(profile)` checks required evidence, correction timeline and unresolved risks.
+- `resubmission_dossier_markdown(profile)` renders a complete Markdown evidence dossier.
+- `evidence_table_markdown(evidence)`, `risk_register_markdown(risks)` and `timeline_markdown(events)` render reviewer-friendly tables.
+- `dossier_summary_line(report)` returns a compact CLI/CI status line.
+
+Verdicts:
+
+- `dossier-ready`: all required evidence is complete, high risks are closed and the score is at least 90.
+- `needs-dossier-work`: required evidence, relation material or risk closure is still missing.
+
 ## Doc Proof Model
 
 `doc_proof` is the main boundary for README example verification and open-source provenance proof.

@@ -2,9 +2,9 @@
 fn main {
   let report = @reviewproof.audit(@reviewproof.example_snapshot())
   let identity = @reviewproof.SubmissionIdentity(
-    applicant_name="Project Applicant",
-    phone="10000000000",
-    email="owner@example.invalid",
+    applicant_name="武步",
+    phone="19733880451",
+    email="wubu1234@qq.com",
     github_owner="WB-ai-nb",
     repository_name="harborcheck",
     mooncakes_owner="WB-ai-nb",
@@ -13,9 +13,9 @@ fn main {
   let identity_report = @reviewproof.acceptance_identity_report(
     identity,
     @reviewproof.example_snapshot(),
-    "Project Applicant 10000000000 owner@example.invalid",
+    "武步 19733880451 wubu1234@qq.com",
     git_user_name="WB-ai-nb",
-    git_user_email="owner@example.invalid",
+    git_user_email="wubu1234@qq.com",
     git_remote="https://github.com/WB-ai-nb/harborcheck.git",
   )
   let markdown =
@@ -30,11 +30,14 @@ fn main {
       name="ReviewProof source",
       kind=@reviewproof.OwnedCode,
       license="MIT",
-      note="Original MoonBit implementation by the project applicant",
+      note="Original MoonBit implementation by 武步",
     ),
   ])
   let review = @reviewproof.review_feedback_response(
     @reviewproof.example_review_feedback(),
+  )
+  let dossier = @reviewproof.resubmission_dossier(
+    @reviewproof.example_dossier_profile(),
   )
   println(
     "ReviewProof " + report.verdict + " " + report.score.to_string() + "/100",
@@ -43,4 +46,5 @@ fn main {
   println("doc-proof=" + proof.verdict)
   println("identity-proof=" + identity_report.verdict)
   println("review-proof=" + review.verdict)
+  println(@reviewproof.dossier_summary_line(dossier))
 }

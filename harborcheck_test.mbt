@@ -224,7 +224,7 @@ test "doc proof extracts runnable MoonBit README snippets" {
       name="ReviewProof source",
       kind=@reviewproof.OwnedCode,
       license="MIT",
-      note="Original MoonBit implementation by the project applicant",
+      note="Original MoonBit implementation by 武步",
     ),
   ])
   @test.assert_eq(report.verdict, "ready")
@@ -257,18 +257,18 @@ test "doc proof flags unknown external provenance" {
 ///|
 test "identity proof confirms one applicant across submission and package" {
   let identity = @reviewproof.SubmissionIdentity(
-    applicant_name="Project Applicant",
-    phone="10000000000",
-    email="owner@example.invalid",
+    applicant_name="武步",
+    phone="19733880451",
+    email="wubu1234@qq.com",
     github_owner="WB-ai-nb",
     repository_name="harborcheck",
     mooncakes_owner="WB-ai-nb",
     package_name="reviewproof-kit",
   )
   let submission =
-    #|Project Applicant
-    #|10000000000
-    #|owner@example.invalid
+    #|武步
+    #|19733880451
+    #|wubu1234@qq.com
     #|https://github.com/WB-ai-nb/harborcheck
     #|WB-ai-nb/reviewproof-kit
     #|
@@ -277,7 +277,7 @@ test "identity proof confirms one applicant across submission and package" {
     @reviewproof.example_snapshot(),
     submission,
     git_user_name="WB-ai-nb",
-    git_user_email="owner@example.invalid",
+    git_user_email="wubu1234@qq.com",
     git_remote="https://github.com/WB-ai-nb/harborcheck.git",
   )
   @test.assert_eq(report.verdict, "consistent")
@@ -290,9 +290,9 @@ test "identity proof confirms one applicant across submission and package" {
 ///|
 test "identity proof catches mixed owner evidence" {
   let identity = @reviewproof.SubmissionIdentity(
-    applicant_name="Project Applicant",
-    phone="10000000000",
-    email="owner@example.invalid",
+    applicant_name="武步",
+    phone="19733880451",
+    email="wubu1234@qq.com",
     github_owner="WB-ai-nb",
     repository_name="harborcheck",
     mooncakes_owner="WB-ai-nb",
@@ -301,7 +301,7 @@ test "identity proof catches mixed owner evidence" {
   let report = @reviewproof.acceptance_identity_report(
     identity,
     @reviewproof.example_snapshot(),
-    "Project Applicant owner@example.invalid",
+    "武步 wubu1234@qq.com",
     git_user_name="OtherUser",
     git_user_email="other@example.invalid",
     git_remote="https://github.com/OtherUser/harborcheck.git",
@@ -342,4 +342,189 @@ test "review feedback accepts implemented differentiation matrix" {
   assert_true(markdown.contains("# ReviewProof Resubmission Brief"))
   assert_true(markdown.contains("EJJ-ai-nb/harborcheck"))
   assert_true(markdown.contains("Extension Evidence"))
+}
+
+///|
+test "resubmission dossier is ready for implemented correction evidence" {
+  let profile = @reviewproof.example_dossier_profile()
+  let report = @reviewproof.resubmission_dossier(profile)
+  @test.assert_eq(report.verdict, "dossier-ready")
+  @test.assert_eq(report.ready, true)
+  @test.assert_eq(report.score, 100)
+  @test.assert_eq(report.missing_required_count, 0)
+  @test.assert_eq(report.unresolved_risk_count, 0)
+  assert_true(
+    @reviewproof.dossier_summary_line(report).contains("dossier=dossier-ready"),
+  )
+  let markdown = @reviewproof.resubmission_dossier_markdown(profile)
+  assert_true(markdown.contains("# ReviewProof Dossier"))
+  assert_true(markdown.contains("武步"))
+  assert_true(markdown.contains("Evidence Matrix"))
+}
+
+///|
+test "resubmission dossier fails when required evidence is incomplete" {
+  let profile = @reviewproof.DossierProfile(
+    applicant="武步",
+    contact="19733880451 / wubu1234@qq.com",
+    project_title="ReviewProof",
+    package_name="WB-ai-nb/reviewproof-kit",
+    repository="https://github.com/WB-ai-nb/harborcheck",
+    deadline="2026-08-24",
+    review_notice="Overlap feedback requires a correction dossier.",
+    relation_statement="EJJ-ai-nb/harborcheck is related prior work; ReviewProof adds the resubmission dossier workflow.",
+    evidence=[
+      @reviewproof.DossierEvidence(
+        id="prior-work",
+        title="Related prior work disclosure",
+        proof_path="README.md",
+        required=true,
+        complete=true,
+      ),
+      @reviewproof.DossierEvidence(
+        id="dossier-output",
+        title="Generated dossier output",
+        proof_path="docs/review-response.md",
+        required=true,
+        complete=false,
+      ),
+    ],
+    timeline=[
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="review committee",
+        action="Overlap feedback issued.",
+        evidence_id="prior-work",
+      ),
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="applicant",
+        action="Correction evidence collected.",
+        evidence_id="dossier-output",
+      ),
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="applicant",
+        action="Resubmission package prepared.",
+        evidence_id="dossier-output",
+      ),
+    ],
+    risks=[
+      @reviewproof.DossierRisk(
+        id="overlap",
+        title="Overlap relation is documented",
+        level="high",
+        mitigation="Disclose related prior work.",
+        resolved=true,
+      ),
+    ],
+  )
+  let report = @reviewproof.resubmission_dossier(profile)
+  @test.assert_eq(report.verdict, "needs-dossier-work")
+  @test.assert_eq(report.ready, false)
+  @test.assert_eq(report.missing_required_count, 1)
+  assert_true(report.score < 90)
+}
+
+///|
+test "resubmission dossier fails when high risk remains open" {
+  let profile = @reviewproof.DossierProfile(
+    applicant="武步",
+    contact="19733880451 / wubu1234@qq.com",
+    project_title="ReviewProof",
+    package_name="WB-ai-nb/reviewproof-kit",
+    repository="https://github.com/WB-ai-nb/harborcheck",
+    deadline="2026-08-24",
+    review_notice="Overlap feedback requires a correction dossier.",
+    relation_statement="EJJ-ai-nb/harborcheck is related prior work; ReviewProof adds the resubmission dossier workflow.",
+    evidence=[
+      @reviewproof.DossierEvidence(
+        id="prior-work",
+        title="Related prior work disclosure",
+        proof_path="README.md",
+        required=true,
+        complete=true,
+      ),
+      @reviewproof.DossierEvidence(
+        id="relation",
+        title="Extension relation statement",
+        proof_path="SUBMISSION.md",
+        required=true,
+        complete=true,
+      ),
+      @reviewproof.DossierEvidence(
+        id="dossier-output",
+        title="Generated dossier output",
+        proof_path="docs/review-response.md",
+        required=true,
+        complete=true,
+      ),
+      @reviewproof.DossierEvidence(
+        id="tests",
+        title="Dossier tests",
+        proof_path="harborcheck_test.mbt",
+        required=true,
+        complete=true,
+      ),
+      @reviewproof.DossierEvidence(
+        id="package",
+        title="Mooncakes package evidence",
+        proof_path="moon.mod",
+        required=true,
+        complete=true,
+      ),
+    ],
+    timeline=[
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="review committee",
+        action="Overlap feedback issued.",
+        evidence_id="prior-work",
+      ),
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="applicant",
+        action="Correction evidence collected.",
+        evidence_id="relation",
+      ),
+      @reviewproof.DossierTimelineEvent(
+        date="2026-08-20",
+        actor="applicant",
+        action="Resubmission package prepared.",
+        evidence_id="dossier-output",
+      ),
+    ],
+    risks=[
+      @reviewproof.DossierRisk(
+        id="overlap",
+        title="High overlap risk remains unresolved",
+        level="high",
+        mitigation="Add explicit relation explanation before resubmission.",
+        resolved=false,
+      ),
+    ],
+  )
+  let report = @reviewproof.resubmission_dossier(profile)
+  @test.assert_eq(report.verdict, "needs-dossier-work")
+  @test.assert_eq(report.ready, false)
+  @test.assert_eq(report.unresolved_risk_count, 1)
+  assert_true(report.score < 90)
+}
+
+///|
+test "dossier markdown tables expose evidence risk and timeline ids" {
+  let profile = @reviewproof.example_dossier_profile()
+  assert_true(
+    @reviewproof.evidence_table_markdown(profile.evidence).contains(
+      "`prior-work`",
+    ),
+  )
+  assert_true(
+    @reviewproof.risk_register_markdown(profile.risks).contains("`overlap`"),
+  )
+  assert_true(
+    @reviewproof.timeline_markdown(profile.timeline).contains(
+      "review committee",
+    ),
+  )
 }

@@ -1,6 +1,6 @@
 # Release Checklist
 
-Status on 2026-08-20: completed for `WB-ai-nb/reviewproof-kit` version `0.2.0`.
+Status on 2026-08-20: completed for `WB-ai-nb/reviewproof-kit` version `0.3.0`.
 
 - Confirm GitHub repository is public: `https://github.com/WB-ai-nb/harborcheck`.
 - Confirm `moon.mod` has `name = "WB-ai-nb/reviewproof-kit"`.
@@ -8,7 +8,8 @@ Status on 2026-08-20: completed for `WB-ai-nb/reviewproof-kit` version `0.2.0`.
 - Confirm README title and submission document describe the project as review feedback correction and resubmission proof.
 - Confirm README, SUBMISSION and `docs/review-response.md` disclose related prior work `EJJ-ai-nb/harborcheck`.
 - Confirm no other applicant name, account, email or unrelated project identity appears in repository files.
-- Confirm `moon run cmd/main` prints `identity-proof=consistent` and `review-proof=resubmit-ready`.
+- Confirm effective MoonBit source lines are above 4,000; current local count is 4,470.
+- Confirm `moon run cmd/main` prints `identity-proof=consistent`, `review-proof=resubmit-ready` and `dossier=dossier-ready`.
 - Confirm `git log` on the submitted branch shows `WB-ai-nb <wubu1234@qq.com>` as author and committer.
 - Run `moon check`.
 - Run `moon build`.

@@ -4,7 +4,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     name="ReviewProof",
     moon_mod=(
       #|name = "WB-ai-nb/reviewproof-kit"
-      #|version = "0.2.0"
+      #|version = "0.3.0"
       #|readme = "README.md"
       #|repository = "https://github.com/WB-ai-nb/harborcheck.git"
       #|license = "MIT"
@@ -30,7 +30,7 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
       #|
       #|## API
       #|
-      #|review_feedback_response, review_feedback_markdown, doc_proof and audit are the core APIs.
+      #|review_feedback_response, resubmission_dossier, doc_proof and audit are the core APIs.
       #|
       #|## Supported scope
       #|
@@ -80,15 +80,16 @@ pub fn harborcheck_example_snapshot() -> ProjectSnapshot {
     examples=["valid example: moon run examples/basic"],
     tests=[
       "valid snapshot should pass package/readme/ci checks", "doc proof should verify runnable examples",
-      "invalid provenance should fail source proof", "boundary empty snapshot should keep score in range",
-      "markdown export should include findings", "json export should include score and verdict",
+      "dossier proof should verify resubmission evidence", "invalid provenance should fail source proof",
+      "boundary empty snapshot should keep score in range", "markdown export should include findings",
+      "json export should include score and verdict",
     ],
     commands=[
       "moon check", "moon build", "moon test", "moon run examples/basic", "moon run cmd/main",
       "moon publish --dry-run",
     ],
-    changelog="# Changelog\n\n## 0.2.0\n\nAdded review feedback correction and resubmission proof model.",
-    design_notes="# Design\n\nPure MoonBit review feedback, prior work disclosure and resubmission proof rules.",
+    changelog="# Changelog\n\n## 0.3.0\n\nAdded resubmission dossier proof model.",
+    design_notes="# Design\n\nPure MoonBit review feedback, prior work disclosure, resubmission dossier and proof rules.",
     issue_notes="# Issues\n\n- Verify README snippets.\n- Track source provenance.\n- Keep CI smoke tests reproducible.",
     commit_count=10,
     repository_public=true,

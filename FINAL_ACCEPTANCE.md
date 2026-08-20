@@ -23,11 +23,13 @@ Mooncakes 已使用 `WB-ai-nb` 身份发布，`moon.mod` 的包名保持为 `WB-
 
 - 本地包名：`WB-ai-nb/reviewproof-kit`
 - 目标仓库地址：`https://github.com/WB-ai-nb/harborcheck.git`
-- 本地测试结果：`Total tests: 26, passed: 26, failed: 0.`
+- 本地测试结果：`Total tests: 30, passed: 30, failed: 0.`
+- 有效 MoonBit 代码规模：4,470 行
 - 身份一致性示例：`identity-proof=consistent`
 - 复审补正示例：`review-proof=resubmit-ready`
+- 复审证据档案示例：`dossier=dossier-ready`
 - GitHub Actions CI：远程 `main` 分支最近一次 CI 已完成且结果为 `success`
-- Mooncakes 发布状态：已发布成功，manifest 返回 `WB-ai-nb/reviewproof-kit`，版本 `0.2.0`
+- Mooncakes 发布状态：已发布成功，manifest 返回 `WB-ai-nb/reviewproof-kit`，版本 `0.3.0`
 - Mooncakes 构建状态：`has_package=true`，`build_status=success`
 - 根目录许可证：`LICENSE`，MIT
 - 申报书：`SUBMISSION.md`
@@ -57,6 +59,7 @@ moon run cmd/main
 - 当前 `main` 分支提交作者和提交者均为 `WB-ai-nb <wubu1234@qq.com>`。
 - 项目新增身份一致性证明能力，用于检查申报书、GitHub 仓库、git config、`moon.mod` 和 Mooncakes 包名是否一致。
 - 项目新增复审反馈补正模型，用于说明与 `EJJ-ai-nb/harborcheck` 的关系，并证明本次新增功能边界。
+- 项目新增复审证据档案模型，用于证明补正证据、时间线和风险关闭情况。
 - 申报书、README、测试记录、设计说明、Issue 记录、更新日志、发布检查清单和许可证文件已在仓库内保留。
 
 ## 线上验证链接

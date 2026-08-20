@@ -13,7 +13,9 @@
 - README、申报书和研究说明中明确记录 `EJJ-ai-nb/harborcheck` 为相关先行项目；
 - 不再把通用 README 示例验证、来源证明和发布清单检查作为本项目唯一创新点；
 - 新增 MoonBit 实现的初审反馈复核、重叠项目披露、差异证据矩阵和复审补正报告生成能力；
-- 新增可运行测试和 smoke 示例，命令输出包含 `review-proof=resubmit-ready`。
+- 新增 MoonBit 实现的复审证据档案，覆盖证据、时间线和风险关闭情况；
+- 新增可运行测试和 smoke 示例，命令输出包含 `review-proof=resubmit-ready` 与 `dossier=dossier-ready`；
+- 有效 MoonBit 代码当前统计为 4,470 行，满足 4k+ 参考规模。
 
 ## 相关先行项目
 
@@ -32,7 +34,9 @@ ReviewProof 的新增边界不是继续做一个同名通用审计工具，而�
 - `ExtensionEvidence`：把新增功能、实现文件、证明材料和用户价值结构化；
 - `ReviewFeedback`：把初审驳回通知、申报包、仓库、关系说明和截止日期结构化；
 - `ReviewResponse`：输出复审状态、得分、重叠风险和补正动作；
-- `review_feedback_markdown`：生成可提交的复审补正说明。
+- `review_feedback_markdown`：生成可提交的复审补正说明；
+- `DossierProfile`：记录申报身份、证据矩阵、时间线和风险关闭情况；
+- `resubmission_dossier_markdown`：生成可提交的复审证据档案。
 
 ## 复审证据
 
@@ -52,6 +56,7 @@ moon package --list
 
 ```text
 review-proof=resubmit-ready
+dossier=dossier-ready
 ```
 
 ## 申报口径

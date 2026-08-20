@@ -41,3 +41,15 @@
 - Problem: A broad release-readiness description can overlap with other release-audit tools.
 - Decision: Make README example verification and provenance proof the primary scope; keep submission checklist checks as auxiliary functionality.
 - Status: Implemented in 0.1.1.
+
+## HC-008 Initial Review Overlap Correction
+
+- Problem: The old HarborCheck submission overlapped with an existing Mooncakes package and did not explain the extension relationship.
+- Decision: Reposition the project as ReviewProof, disclose the related prior work, and make review-feedback correction the primary API boundary.
+- Status: Implemented in 0.2.0.
+
+## HC-009 Resubmission Evidence Dossier
+
+- Problem: A corrected proposal needs more than a short response; reviewers need proof paths, a traceable timeline and risk closure.
+- Decision: Add dossier records, dossier scoring, Markdown exports and tests for missing evidence and unresolved high risk.
+- Status: Implemented in 0.3.0.

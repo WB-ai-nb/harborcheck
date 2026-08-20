@@ -6,13 +6,15 @@ ReviewProof 是一个 MoonBit 原生的初审反馈复核与补正证明工具�
 
 本项目 0.1.x 曾以 HarborCheck 名义提交，官方初审反馈指出其与已有 Mooncakes 项目 `EJJ-ai-nb/harborcheck@0.1.2` 高度重叠，且申报书未说明扩展关系。
 
-0.2.0 起，本项目按反馈完成补正：
+0.2.0 起，本项目按反馈完成补正；0.3.0 进一步加入可提交的复审证据档案 dossier：
 
 - 公开承认并记录相关先行项目：`EJJ-ai-nb/harborcheck`，许可证 MIT；
 - 不再把通用 README 示例检查、来源证明和发布清单检查作为唯一创新点；
 - 新增 `ReviewFeedback`、`PriorWork`、`ExtensionEvidence` 和 `ReviewResponse`；
 - 新增复审补正报告生成：`review_feedback_response` / `review_feedback_markdown`；
+- 新增复审证据档案生成：`resubmission_dossier` / `resubmission_dossier_markdown`；
 - 新增测试覆盖“缺少关系说明会失败”和“补齐差异证据后可复审”两条核心路径；
+- 有效 MoonBit 代码规模已达到 4,000+ 行，当前本地统计为 4,470 行；
 - 申报书、研究说明和复审说明已明确写出与相似项目的关系和差异。
 
 ## 解决什么问题
@@ -53,6 +55,7 @@ moon run cmd/main
 
 ```text
 review-proof=resubmit-ready
+dossier=dossier-ready
 ```
 
 ## 核心 API
@@ -63,6 +66,10 @@ review-proof=resubmit-ready
 - `review_feedback_response(feedback)`：生成复审状态、得分、重叠风险和检查项；
 - `review_feedback_markdown(feedback)`：导出复审补正说明，可粘贴到申报材料；
 - `example_review_feedback()`：内置本项目针对 `EJJ-ai-nb/harborcheck` 初审反馈的补正样例；
+- `DossierProfile(...)`：记录申报人、联系方式、包名、仓库、反馈摘要、证据、时间线和风险；
+- `resubmission_dossier(profile)`：检查复审证据是否足以支撑再次提交；
+- `resubmission_dossier_markdown(profile)`：导出可提交的复审证据档案；
+- `dossier_summary_line(report)`：输出 CLI/CI 友好的简短状态行；
 - `doc_proof(...)`、`acceptance_identity_report(...)`、`audit(...)`：保留为辅助证据能力，用于证明 README 示例、来源、身份和基础验收材料。
 
 ## 支持范围
@@ -71,6 +78,7 @@ review-proof=resubmit-ready
 - 相似 Mooncakes 包和许可证关系记录；
 - 项目差异化功能证据矩阵；
 - 复审补正 Markdown 报告生成；
+- 复审证据档案、时间线和风险关闭情况生成；
 - 申报身份、仓库、Mooncakes 包名一致性检查；
 - README 示例和来源证明作为辅助证据；
 - CI、测试、示例、发布状态作为辅助验收清单。
@@ -97,7 +105,7 @@ moon package --list
 
 ## 开源许可证和第三方说明
 
-ReviewProof 使用 MIT License。仓库未引入第三方源码文件、图片、音频、字体或私有素材。`EJJ-ai-nb/harborcheck` 被记录为评审反馈指出的相关先行项目和对比对象；本项目不把与其重叠的通用检查能力作为新增创新点，0.2.0 的新增边界是复审反馈复核、关系披露、差异证据矩阵和补正报告生成。
+ReviewProof 使用 MIT License。仓库未引入第三方源码文件、图片、音频、字体或私有素材。`EJJ-ai-nb/harborcheck` 被记录为评审反馈指出的相关先行项目和对比对象；本项目不把与其重叠的通用检查能力作为新增创新点，0.3.0 的新增边界是复审反馈复核、关系披露、差异证据矩阵、补正报告生成和复审证据档案生成。
 
 ## Mooncakes 发布
 
