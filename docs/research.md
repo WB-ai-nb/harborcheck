@@ -25,6 +25,8 @@ Explicitly out of scope:
 
 The project solves a real repeated problem: a recipe is rarely cooked exactly as written. People change servings, avoid allergens, check what is already at home, use expiring ingredients first and then buy only the gap. PantryCalc turns that workflow into a MoonBit library with tests and examples.
 
+The 0.1.1 zero-waste meal-prep ranking adds another differentiator: instead of planning only one recipe, PantryCalc can compare candidate recipes and recommend the one that consumes urgent pantry stock first while still considering allergen safety and shopping cost.
+
 ## Maintenance Value
 
 Future versions can add aliases, localization, JSON import/export, more unit systems, budget optimization, weekly menus and larger fixture generation. The current public API already gives a stable base for those extensions.

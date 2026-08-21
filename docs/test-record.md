@@ -16,8 +16,8 @@ moon run examples/basic
 ## Latest Local Result
 
 - `moon check --deny-warn`: passed.
-- `moon test --deny-warn`: 16 passed, 0 failed.
-- Effective MoonBit source lines: 4221.
+- `moon test --deny-warn`: 18 passed, 0 failed.
+- Effective MoonBit source lines: 4541.
 
 ## Covered Behavior
 
@@ -35,6 +35,8 @@ moon run examples/basic
 - Expiry warnings surface in plan markdown.
 - Rotation plan prioritizes opened and expiring stock.
 - Rotation warnings flag expiring unused pantry items.
+- Zero-waste meal prep ranks recipes by expiring stock impact.
+- Meal-prep Markdown explains ranked options.
 - Whitebox helpers cover name matching, text intersection and money formatting.
 
 ## CI Coverage

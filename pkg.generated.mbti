@@ -12,6 +12,8 @@ pub fn add_quantity(Quantity, Quantity) -> Quantity
 
 pub fn allergen_hit_count(Recipe, DietProfile) -> Int
 
+pub fn best_meal_prep_option(Array[MealPrepOption]) -> MealPrepOption
+
 pub fn canonical_amount(Quantity) -> Int
 
 pub fn convert_quantity(Quantity, MeasureUnit) -> Quantity
@@ -27,6 +29,8 @@ pub fn example_plan() -> PantryPlan
 pub fn example_profile() -> DietProfile
 
 pub fn example_recipe() -> Recipe
+
+pub fn example_zero_waste_meal_prep() -> MealPrepPlan
 
 pub fn expiring_not_in_recipe(Recipe, Array[PantryItem], Int) -> Array[PantryWarning]
 
@@ -58,9 +62,15 @@ pub fn ingredient(String, String, Int, MeasureUnit, Int, Int, Int, Int, Int, all
 
 pub fn ingredient_has_allergen(Ingredient, DietProfile) -> Bool
 
+pub fn meal_prep_option(Recipe, Int, DietProfile, Array[PantryItem], Array[Substitution], Int) -> MealPrepOption
+
+pub fn meal_prep_rankings(Array[Recipe], Int, DietProfile, Array[PantryItem], Array[Substitution], Int) -> Array[MealPrepOption]
+
 pub fn missing_count(Array[ShoppingLine]) -> Int
 
 pub fn nutrition_add(Nutrition, Nutrition) -> Nutrition
+
+pub fn pantry_rice_bowl() -> Recipe
 
 pub fn plan_recipe(Recipe, Int, DietProfile, Array[PantryItem], Array[Substitution]) -> PantryPlan
 
@@ -108,6 +118,8 @@ pub fn urgent_rotation_count(Array[RotationLine]) -> Int
 
 pub fn used_substitutions(Recipe, DietProfile, Array[Substitution]) -> Array[Substitution]
 
+pub fn zero_waste_meal_prep(Array[Recipe], Int, DietProfile, Array[PantryItem], Array[Substitution], Int, Int) -> MealPrepPlan
+
 // Errors
 
 // Types and methods
@@ -131,6 +143,33 @@ pub(all) struct Ingredient {
   tags : Array[String]
 } derive(Eq, @debug.Debug)
 pub fn Ingredient::Ingredient(name? : String, group? : String, quantity? : Quantity, nutrition? : Nutrition, cost_cents? : Int, allergens? : Array[String], tags? : Array[String]) -> Self
+
+pub(all) struct MealPrepOption {
+  recipe_title : String
+  servings : Int
+  verdict : String
+  plan_score : Int
+  rotation_score : Int
+  expiring_used_count : Int
+  expiring_unused_count : Int
+  shopping_cost_cents : Int
+  total_protein_g : Int
+  score : Int
+  reason : String
+} derive(Eq, @debug.Debug)
+pub fn MealPrepOption::MealPrepOption(recipe_title? : String, servings? : Int, verdict? : String, plan_score? : Int, rotation_score? : Int, expiring_used_count? : Int, expiring_unused_count? : Int, shopping_cost_cents? : Int, total_protein_g? : Int, score? : Int, reason? : String) -> Self
+
+pub(all) struct MealPrepPlan {
+  days : Int
+  window_days : Int
+  options : Array[MealPrepOption]
+  best : MealPrepOption
+  verdict : String
+  score : Int
+} derive(Eq, @debug.Debug)
+pub fn MealPrepPlan::MealPrepPlan(days? : Int, window_days? : Int, options? : Array[MealPrepOption], best? : MealPrepOption, verdict? : String, score? : Int) -> Self
+pub fn MealPrepPlan::summary(Self) -> String
+pub fn MealPrepPlan::to_markdown(Self) -> String
 
 pub(all) enum MeasureKind {
   Mass

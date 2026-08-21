@@ -9,6 +9,7 @@
 - 2026-08-21: Add pantry shopping-list gap calculation.
 - 2026-08-21: Add Markdown and CSV exports.
 - 2026-08-21: Add expiry-aware pantry rotation module.
+- 2026-08-21: Add zero-waste meal-prep ranking across candidate recipes.
 - 2026-08-21: Expand effective MoonBit code scale beyond 4k lines using real catalog data and tested logic.
 - 2026-08-21: Rewrite README, submission proposal and acceptance notes with unified applicant identity.
 

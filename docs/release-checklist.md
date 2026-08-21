@@ -20,6 +20,7 @@
 - [x] `moon publish`
 - [x] Verify <https://mooncakes.io/api/v0/manifest/WB-ai-nb/pantrycalc>
 - [x] Verify docs page <https://mooncakes.io/docs/WB-ai-nb/pantrycalc>
+- [x] Confirm latest release `WB-ai-nb/pantrycalc@0.1.1` build succeeds.
 
 ## GitHub
 

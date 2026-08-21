@@ -31,6 +31,7 @@ PantryCalc's core functions are:
 - `shopping_list`
 - `plan_recipe`
 - `rotation_plan`
+- `zero_waste_meal_prep`
 - `recipe_card`
 - `shopping_csv`
 - `extended_food_catalog`

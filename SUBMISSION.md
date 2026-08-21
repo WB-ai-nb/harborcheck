@@ -31,6 +31,7 @@ PantryCalc 面向家庭备餐、食谱 App、小型餐饮配料表和 MoonBit �
 - 库存缺口：对比食谱需求和现有库存，生成实际购买数量。
 - 成本/营养汇总：输出总成本、总热量和蛋白质。
 - 临期轮转：优先提示已开封、临期或过期库存，并提示不在本次食谱中的临期食材。
+- 零浪费备餐排序：在多个候选食谱中优先选择能消耗临期库存、过敏原安全、购物成本可控且蛋白质更充足的方案。
 - 报告导出：输出计划 Markdown、食谱卡片和购物清单 CSV。
 - 食材数据：提供基础 40 条样例食材和 1440 条扩展结构化食材记录。
 
@@ -52,7 +53,7 @@ moon run examples/basic
 moon package --list
 ```
 
-当前本地证据：`moon test --deny-warn` 为 16 passed, 0 failed；有效 MoonBit 代码行数为 4221；`cmd/main` 和 `examples/basic` 均可运行。
+当前本地证据：`moon test --deny-warn` 为 18 passed, 0 failed；有效 MoonBit 代码行数为 4541；`cmd/main` 和 `examples/basic` 均可运行。
 
 ## 开源合规
 

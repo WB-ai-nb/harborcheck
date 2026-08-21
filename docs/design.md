@@ -17,6 +17,7 @@ PantryCalc owns:
 - shopping list cost estimation;
 - expiry and diet warnings;
 - pantry rotation summaries;
+- zero-waste meal-prep ranking across candidate recipes;
 - Markdown and CSV text export;
 - deterministic sample data for tests and examples.
 
@@ -35,6 +36,7 @@ PantryCalc does not own:
 - `quantity.mbt`: arithmetic for quantities, servings, nutrition and cost.
 - `planner.mbt`: substitutions, shopping lines, warnings, verdicts and scores.
 - `rotation.mbt`: expiry-aware pantry rotation.
+- `mealprep.mbt`: candidate recipe ranking for low-waste meal prep.
 - `report.mbt`: Markdown, CSV and compact CLI summaries.
 - `sample.mbt`: practical fixtures and a 40 item food catalog.
 - `extended_catalog.mbt`: 1440 structured ingredient records.
@@ -48,7 +50,8 @@ PantryCalc does not own:
 3. `shopping_list` compares adapted ingredients with pantry stock.
 4. `plan_recipe` combines shopping, warnings, totals and verdict.
 5. `rotation_plan` produces expiry-aware use-first recommendations.
-6. Report functions export the results for CLI, README examples or apps.
+6. `zero_waste_meal_prep` compares candidate recipes using expiring-stock usage, shopping cost, safety and nutrition signals.
+7. Report functions export the results for CLI, README examples or apps.
 
 ## Design Choices
 
@@ -57,3 +60,5 @@ The package keeps units simple and explicit. Cross-kind conversion returns the o
 Substitution is deterministic. A substitution only applies when the source ingredient matches and the target does not contain blocked allergens.
 
 Rotation is separate from shopping. A user may have enough stock but still need to use an opened or expiring ingredient first; keeping this as a separate module makes the feature reusable.
+
+Meal-prep ranking is separate from single-recipe planning. This gives PantryCalc a stronger independent boundary: the library can answer not only "what should I buy for this recipe" but also "which recipe should I cook first to reduce pantry waste."

@@ -14,6 +14,8 @@
 - `ShoppingLine`: needed, available, buy and estimated cost.
 - `PantryPlan`: final verdict, totals, substitutions, shopping lines and warnings.
 - `RotationLine`: pantry rotation decision for one recipe ingredient.
+- `MealPrepOption`: one candidate recipe ranked for zero-waste meal prep.
+- `MealPrepPlan`: ranked options plus the best recommendation.
 
 ## Quantity And Scaling
 
@@ -56,6 +58,11 @@
 - `example_recipe`, `example_profile`, `example_pantry`, `default_substitutions` and `example_plan` provide runnable fixtures.
 - `food_catalog()` returns 40 practical ingredients.
 - `extended_food_catalog()` returns 1440 structured ingredients for larger examples and tests.
+- `meal_prep_option(...)` evaluates one recipe for expiring-stock use, shopping cost and safety.
+- `meal_prep_rankings(...)` evaluates several recipes.
+- `zero_waste_meal_prep(...)` returns a recommendation for a small meal-prep window.
+- `MealPrepPlan::summary()` and `MealPrepPlan::to_markdown()` export the recommendation.
+- `example_zero_waste_meal_prep()` demonstrates the differentiating workflow.
 
 ## Semantics
 

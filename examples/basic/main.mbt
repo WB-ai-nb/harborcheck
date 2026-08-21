@@ -10,4 +10,6 @@ fn main {
     @pantrycalc.example_pantry(),
   )
   println(@pantrycalc.rotation_summary(rotation))
+  let meal_prep = @pantrycalc.example_zero_waste_meal_prep()
+  println(meal_prep.to_markdown())
 }

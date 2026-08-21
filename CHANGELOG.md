@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.1 - 2026-08-21
+
+- Added zero-waste meal-prep ranking across multiple candidate recipes.
+- Added `MealPrepOption`, `MealPrepPlan`, `meal_prep_option`, `meal_prep_rankings`, `best_meal_prep_option` and `zero_waste_meal_prep`.
+- Added Markdown and CLI summaries for `mealprep=zero-waste-priority`.
+- Added `pantry_rice_bowl` as a comparison recipe for ranking tests and examples.
+- Added tests proving the planner prefers recipes that consume urgent pantry stock.
+- Increased effective MoonBit source lines to 4541.
+
 ## 0.1.0 - 2026-08-21
 
 - Rebuilt the submission as PantryCalc, a MoonBit recipe, pantry and shopping planner library.

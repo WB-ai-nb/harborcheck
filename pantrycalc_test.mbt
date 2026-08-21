@@ -252,3 +252,20 @@ test "rotation warnings flag expiring unused items" {
   @test.assert_eq(warnings.length(), 1)
   @test.assert_eq(warnings[0].message.contains("spinach"), true)
 }
+
+///|
+test "zero waste meal prep ranks recipes by expiring stock impact" {
+  let plan = @pantrycalc.example_zero_waste_meal_prep()
+  @test.assert_eq(plan.verdict, "zero-waste-priority")
+  @test.assert_eq(plan.best.recipe_title, "Sesame Chicken Lunch Bowl")
+  @test.assert_eq(plan.best.expiring_used_count >= 2, true)
+  @test.assert_eq(plan.summary().contains("mealprep=zero-waste-priority"), true)
+}
+
+///|
+test "meal prep markdown explains ranked options" {
+  let markdown = @pantrycalc.example_zero_waste_meal_prep().to_markdown()
+  @test.assert_eq(markdown.contains("# PantryCalc Zero-Waste Meal Prep"), true)
+  @test.assert_eq(markdown.contains("Pantry Rice Bowl"), true)
+  @test.assert_eq(markdown.contains("shopping"), true)
+}

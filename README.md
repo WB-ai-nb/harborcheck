@@ -17,6 +17,7 @@ PantryCalc 是一个 MoonBit 原生的食谱与家庭库存规划库。它把食
 - 库存缺口：比较食谱需求和 `PantryItem` 库存，输出需要购买的数量和成本估算。
 - 营养/成本汇总：输出 kcal、protein、cost 和可读摘要。
 - 临期库存轮转：根据保质期、开封状态和偏好标记，给出优先使用和额外提醒。
+- 零浪费周备餐：在多个候选食谱之间按临期库存利用率、购物成本、过敏原安全和蛋白质目标排序，推荐更少浪费的一餐。
 - Markdown/CSV 导出：生成食谱卡片、计划报告和购物清单 CSV。
 - 扩展食材库：内置 40 条人工样例和 1440 条结构化扩展食材记录，便于测试筛选和示例生成。
 
@@ -56,6 +57,7 @@ PantryCalc ready
 package=WB-ai-nb/pantrycalc
 pantrycalc=shopping-needed
 rotation-lines=
+mealprep=zero-waste-priority
 ```
 
 ## 核心 API
@@ -69,6 +71,7 @@ rotation-lines=
 - `shopping_list` / `shopping_cost`：库存缺口和购物清单。
 - `plan_recipe` / `PantryPlan::summary` / `PantryPlan::to_markdown`：一站式计划生成和报告。
 - `rotation_plan` / `rotation_summary` / `expiring_not_in_recipe`：临期库存轮转。
+- `zero_waste_meal_prep` / `meal_prep_rankings` / `MealPrepPlan::summary`：零浪费周备餐推荐。
 - `food_catalog` / `extended_food_catalog`：可复用食材数据。
 - `recipe_card` / `shopping_csv`：文档和 CSV 输出。
 
@@ -88,8 +91,8 @@ moon package --list
 当前本地验证结果：
 
 - `moon check --deny-warn`：通过
-- `moon test --deny-warn`：16 passed, 0 failed
-- 有效 MoonBit 代码行数：4221
+- `moon test --deny-warn`：18 passed, 0 failed
+- 有效 MoonBit 代码行数：4541
 - MoonBit 为主要实现语言
 - CI 配置：`.github/workflows/ci.yml`
 - 开源许可证：MIT
@@ -100,6 +103,7 @@ moon package --list
 - `quantity.mbt`：单位换算、缩放、营养和成本汇总。
 - `planner.mbt`：过敏原检测、替代食材、购物清单和计划评分。
 - `rotation.mbt`：临期库存轮转和未使用临期库存提醒。
+- `mealprep.mbt`：零浪费周备餐排序和推荐。
 - `report.mbt`：Markdown、CSV 和摘要导出。
 - `sample.mbt`：样例食谱、库存、替代规则和基础食材库。
 - `extended_catalog.mbt`：1440 条结构化扩展食材数据。

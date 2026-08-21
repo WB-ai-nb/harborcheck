@@ -211,6 +211,34 @@ pub fn example_plan() -> PantryPlan {
 }
 
 ///|
+pub fn pantry_rice_bowl() -> Recipe {
+  Recipe(
+    title="Pantry Rice Bowl",
+    servings=2,
+    ingredients=[
+      ingredient("rice", "grain", 180, Gram, 650, 12, 2, 142, 260, tags=[
+        "staple",
+      ]),
+      ingredient("carrot", "vegetable", 160, Gram, 66, 1, 0, 15, 160, tags=[
+        "vegetable", "color",
+      ]),
+      ingredient("spinach", "vegetable", 120, Gram, 28, 4, 0, 4, 240, tags=[
+        "leafy", "vegetable",
+      ]),
+      ingredient("olive oil", "fat", 15, Milliliter, 119, 0, 14, 0, 80, tags=[
+        "fat",
+      ]),
+    ],
+    steps=[
+      "Warm rice and fold in vegetables.", "Finish with oil and seasoning.", "Use this recipe as a low-effort pantry fallback.",
+    ],
+    notes=[
+      "This recipe is intentionally simple so meal-prep ranking can compare it with higher-impact expiring-stock recipes.",
+    ],
+  )
+}
+
+///|
 pub fn food_catalog() -> Array[Ingredient] {
   [
     ingredient("oats", "grain", 100, Gram, 389, 17, 7, 66, 180, tags=[
