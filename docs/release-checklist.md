@@ -23,7 +23,7 @@
 
 ## GitHub
 
-- [ ] Commit with `WB-ai-nb <wubu1234@qq.com>`.
-- [ ] Push without changing GitHub Desktop login.
-- [ ] Verify default branch contains PantryCalc README and source.
-- [ ] Verify GitHub Actions latest run succeeds.
+- [x] Commit with `WB-ai-nb <wubu1234@qq.com>`.
+- [x] Push without changing GitHub Desktop login.
+- [x] Verify default branch contains PantryCalc README and source.
+- [x] Verify GitHub Actions latest run succeeds.

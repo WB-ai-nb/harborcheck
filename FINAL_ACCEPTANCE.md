@@ -28,7 +28,7 @@ PantryCalc 是食谱单位换算、过敏原替代、库存缺口、购物清单
 - 测试：`moon test --deny-warn` 为 16 passed, 0 failed。
 - 示例：`moon run cmd/main` 和 `moon run examples/basic` 可运行。
 - 格式：`moon fmt --check` 作为 CI 步骤配置。
-- CI：`.github/workflows/ci.yml` 覆盖 check、build、fmt、test、示例和 CLI smoke test。
+- CI：`.github/workflows/ci.yml` 覆盖 check、build、fmt、test、示例和 CLI smoke test；GitHub Actions 已成功。
 - 有效 MoonBit 行数：4221。
 - README：已说明用途、功能、安装、示例、验证命令和许可证。
 - 申报书：`SUBMISSION.md`。
@@ -38,6 +38,7 @@ PantryCalc 是食谱单位换算、过敏原替代、库存缺口、购物清单
 - 发布检查清单：`docs/release-checklist.md`。
 - 开源许可证：根目录 `LICENSE`，MIT。
 - Mooncakes：`WB-ai-nb/pantrycalc@0.1.0` 已发布，manifest 显示 `has_package=true` 且 `build_status=success`。
+- GitHub：公开仓库默认分支为 `main`，最新 PantryCalc 代码已推送。
 
 ## 验证命令
 
