@@ -1,54 +1,44 @@
-# ReviewProof 项目申报书
+# PantryCalc 项目申报书
 
 ## 基本信息
 
-- 项目名称：ReviewProof：MoonBit 初审反馈复核与补正证明工具包
+- 项目名称：PantryCalc：MoonBit 食谱单位换算、过敏原替代与库存购物规划库
 - 参赛者：武步
 - 联系方式：19733880451 / wubu1234@qq.com
+- GitHub 账号：WB-ai-nb
 - GitHub 仓库链接：https://github.com/WB-ai-nb/harborcheck
-- Mooncakes 包名：WB-ai-nb/reviewproof-kit
-- 项目方向：MoonBit 原生复审材料生成 / 查重反馈说明 / 开源关系证明
-- 是否为移植项目：否；本项目为原创 MoonBit 工具包，但明确记录相关先行项目和重叠范围
+- Mooncakes 包名：WB-ai-nb/pantrycalc
+- 项目方向：MoonBit 领域库 / 食谱计算 / 库存规划 / 购物清单
+- 是否为移植项目：否，原创 MoonBit 项目
 - 开源许可证：MIT
-
-## 初审反馈与补正说明
-
-本项目 0.1.x 曾以 HarborCheck 名义提交，官方初审反馈指出其与已有 Mooncakes 项目 `EJJ-ai-nb/harborcheck@0.1.2` 高度重叠，且申报书未说明扩展关系。
-
-因此 0.2.0 起，本项目不再以“通用 README 示例验证与开源来源证明工具”作为唯一申报重点，而是调整为“初审反馈复核与补正证明工具包”。`EJJ-ai-nb/harborcheck` 被明确列为相关先行项目和对比对象，重叠的基础检查能力仅作为辅助输入和兼容能力，不作为本次新增创新点。
-
-仓库路径仍保留为 `https://github.com/WB-ai-nb/harborcheck`，原因是保留比赛期间连续提交记录、CI 记录和历史链接，避免重新建仓导致开发过程不可追踪。正式申报名称、Mooncakes 包名、README、API 和说明文档均以 ReviewProof / `WB-ai-nb/reviewproof-kit` 为准。
 
 ## 项目简介
 
-ReviewProof 面向 MoonBit 黑客松参赛者和开源包维护者，解决项目被指出“与已有包重叠、关系说明不足、补正材料不清楚”时的复审准备问题。它用 MoonBit 数据模型记录驳回通知、相似项目、许可证、重叠范围、新增功能、证明文件、复审截止时间、证据档案、补正时间线和风险关闭情况，并输出可提交的 Markdown 补正说明。
+PantryCalc 面向家庭备餐、食谱 App、小型餐饮配料表和 MoonBit 教学示例，提供一套可复用的食谱库存规划核心。用户输入食谱、目标份数、饮食约束、替代食材和现有库存后，库会输出过敏原规避后的食谱、需要购买的食材、成本与营养汇总、临期库存优先使用建议，以及 Markdown/CSV 格式的结果。
 
-## 本次新增内容
+## 立意与非重合说明
 
-- `PriorWork`：记录相似 Mooncakes 包、版本、仓库、许可证、重叠范围和关系；
-- `ExtensionEvidence`：记录新增功能、实现文件、证明材料、价值和完成状态；
-- `ReviewFeedback`：建模初审反馈、申报包、仓库、相关先行项目和复审截止时间；
-- `ReviewResponse`：生成复审状态、得分、重叠风险、检查项和补正动作；
-- `review_feedback_response` / `review_feedback_markdown`：生成可复查、可粘贴的复审补正报告；
-- `DossierProfile` / `DossierEvidence` / `DossierRisk`：记录申报身份、证据矩阵、时间线和风险关闭情况；
-- `resubmission_dossier` / `resubmission_dossier_markdown`：生成可提交的复审证据档案；
-- `BoundaryMatrix` / `BoundaryReport`：把先行项目重叠、辅助兼容能力、ReviewProof 新贡献和明确不做的能力分开记录；
-- `boundary_matrix_markdown`：导出非重复边界证明，说明仓库名保留原因和本项目独立边界；
-- `example_review_feedback`：内置针对本次 `EJJ-ai-nb/harborcheck` 重叠反馈的补正样例；
-- 新增测试覆盖“缺少先行项目说明会失败”“补齐差异证据后可复审”“缺少 dossier 证据会失败”和“高风险未关闭会失败”；
-- 有效 MoonBit 代码规模：当前本地统计 5,024 行，达到黑客松 4k+ 参考规模；
-- 新增 `docs/review-response.md`，直接说明与相似项目关系及本次独立贡献。
+本项目完全放弃先前被驳回的评审补正工具方向，不再实现评审反馈解析、初审补正证明、新颖性矩阵、README/CI 审核或项目验收审查。PantryCalc 的核心问题域是“做饭前如何把食谱、过敏原、库存、临期和购物清单一次算清楚”，与已知的评审材料工具、CI 审计工具、路由/事务/证明类项目均不是同一功能边界。
 
-## 与 EJJ-ai-nb/harborcheck 的关系
+仓库地址仍保留 `WB-ai-nb/harborcheck`，原因是保留比赛期间连续提交记录和官方通知链路；正式申报名称、Mooncakes 包名、README、示例、测试和源码已经统一为 PantryCalc / `WB-ai-nb/pantrycalc`。
 
-相关先行项目：`EJJ-ai-nb/harborcheck`  
-Mooncakes 版本：官方反馈提到 `0.1.2`，当前线上可查到后续版本  
-许可证：MIT  
-关系说明：本项目承认旧 HarborCheck 范围与该项目存在高度重叠。补正后的 ReviewProof 不再重复申报通用项目清单审计能力，而是新增“评审反馈结构化、重叠项目披露、扩展证据矩阵、复审补正报告生成、复审证据档案生成、非重复边界证明”的 MoonBit 实现。
+## 主要功能
 
-## 技术路线
+- 份数缩放：把 2 人份食谱缩放到任意目标份数，自动缩放食材、成本和营养。
+- 单位换算：支持质量、体积、计数三类单位，并避免跨类型误算。
+- 过敏原约束：检测用户需要避开的 sesame、soy、milk、egg、peanut 等风险。
+- 替代食材：根据替代规则生成无过敏原版本，例如 sunflower butter 和 coconut aminos。
+- 库存缺口：对比食谱需求和现有库存，生成实际购买数量。
+- 成本/营养汇总：输出总成本、总热量和蛋白质。
+- 临期轮转：优先提示已开封、临期或过期库存，并提示不在本次食谱中的临期食材。
+- 报告导出：输出计划 Markdown、食谱卡片和购物清单 CSV。
+- 食材数据：提供基础 40 条样例食材和 1440 条扩展结构化食材记录。
 
-项目以 MoonBit 为主要实现语言，运行时仅依赖 MoonBit 标准核心库。核心逻辑是纯函数：外部工具或人工把评审反馈、Mooncakes 包信息和项目证据整理为 `ReviewFeedback`，ReviewProof 输出 `ReviewResponse` 和 Markdown 复审说明。这样既能在测试中复现，也能嵌入 CI、报名材料生成器或教学示例中。
+## 技术方案
+
+项目使用 MoonBit 作为主要实现语言，运行时不依赖外部服务。核心由纯函数组成：`Recipe`、`Ingredient`、`DietProfile`、`PantryItem`、`Substitution` 和 `PantryPlan` 描述输入与输出；`quantity.mbt` 负责单位换算和份数缩放；`planner.mbt` 负责过敏原替代、购物清单和计划评分；`rotation.mbt` 负责临期库存轮转；`report.mbt` 负责 Markdown/CSV 导出。
+
+这种设计便于测试、CI、Mooncakes 发布和后续嵌入图形界面或命令行工具。
 
 ## 可运行示例与测试
 
@@ -57,17 +47,17 @@ moon check --deny-warn
 moon build
 moon test --deny-warn
 moon fmt --check
-moon run examples/basic
 moon run cmd/main
+moon run examples/basic
 moon package --list
 ```
 
-`moon run cmd/main` 应输出 `review-proof=resubmit-ready`、`dossier=dossier-ready` 和 `boundary=distinct`。当前测试覆盖基础验收清单、README 示例证明、来源证明、身份一致性、复审反馈补正模型、复审证据档案模型和非重复边界矩阵。
+当前本地证据：`moon test --deny-warn` 为 16 passed, 0 failed；有效 MoonBit 代码行数为 4221；`cmd/main` 和 `examples/basic` 均可运行。
 
-## 开源与合规说明
+## 开源合规
 
-本仓库使用 MIT License，不包含私有代码、闭源代码、商业代码、外部图片、音频、字体或来源不明素材。`EJJ-ai-nb/harborcheck` 作为相关先行项目记录在 README、申报书和 `docs/review-response.md` 中；本项目不把与其重叠的通用能力作为新增贡献。
+本项目采用 MIT License。项目内未使用第三方源码、私有代码、商业素材、图片、音频、字体或外部数据集。扩展食材库为项目原创结构化测试数据，主要用于覆盖算法路径和示例输出。
 
 ## 后续维护价值
 
-后续可以扩展更多初审反馈类型、Mooncakes 包对比字段、复审材料模板、机器可读 JSON 导出和 CI 报告输出。项目边界清晰，能服务 MoonBit 黑客松参赛项目的复审补正、开源关系披露和长期维护证据管理。
+后续可以继续扩展单位体系、食材别名、更多饮食约束、周菜单规划、预算优化、库存批次管理、JSON 导出和前端示例。项目边界清晰，适合作为 MoonBit 生态里的实际领域库长期维护。

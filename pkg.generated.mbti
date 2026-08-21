@@ -1,460 +1,244 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "WB-ai-nb/reviewproof-kit"
+package "WB-ai-nb/pantrycalc"
 
 import {
   "moonbitlang/core/debug",
 }
 
 // Values
-pub fn acceptance_identity_markdown(SubmissionIdentity, ProjectSnapshot, String, git_user_name? : String, git_user_email? : String, git_remote? : String) -> String
+pub fn adapt_recipe(Recipe, DietProfile, Array[Substitution]) -> Recipe
 
-pub fn acceptance_identity_report(SubmissionIdentity, ProjectSnapshot, String, git_user_name? : String, git_user_email? : String, git_remote? : String) -> IdentityReport
+pub fn add_quantity(Quantity, Quantity) -> Quantity
 
-pub fn audit(ProjectSnapshot) -> AuditReport
+pub fn allergen_hit_count(Recipe, DietProfile) -> Int
 
-pub fn audit_json(ProjectSnapshot) -> String
+pub fn canonical_amount(Quantity) -> Int
 
-pub fn audit_markdown(ProjectSnapshot) -> String
+pub fn convert_quantity(Quantity, MeasureUnit) -> Quantity
 
-pub fn boundary_matrix_markdown(BoundaryMatrix) -> String
+pub fn default_substitutions() -> Array[Substitution]
 
-pub fn boundary_matrix_report(BoundaryMatrix) -> BoundaryReport
+pub fn disliked_tag_count(Recipe, DietProfile) -> Int
 
-pub fn boundary_summary_line(BoundaryReport) -> String
+pub fn example_pantry() -> Array[PantryItem]
 
-pub fn catalog_size() -> Int
+pub fn example_plan() -> PantryPlan
 
-pub fn doc_proof(String, Array[SourceEvidence]) -> DocProofReport
+pub fn example_profile() -> DietProfile
 
-pub fn doc_proof_markdown(String, Array[SourceEvidence]) -> String
+pub fn example_recipe() -> Recipe
 
-pub fn dossier_profile_from_review(ReviewFeedback) -> DossierProfile
+pub fn expiring_not_in_recipe(Recipe, Array[PantryItem], Int) -> Array[PantryWarning]
 
-pub fn dossier_summary_line(DossierReport) -> String
+pub fn extended_food_amounts() -> Array[Int]
 
-pub fn evidence_table_markdown(Array[DossierEvidence]) -> String
+pub fn extended_food_carbs() -> Array[Int]
 
-pub fn example_boundary_matrix() -> BoundaryMatrix
+pub fn extended_food_catalog() -> Array[Ingredient]
 
-pub fn example_dossier_profile() -> DossierProfile
+pub fn extended_food_costs() -> Array[Int]
 
-pub fn example_review_feedback() -> ReviewFeedback
+pub fn extended_food_fats() -> Array[Int]
 
-pub fn example_snapshot() -> ProjectSnapshot
+pub fn extended_food_groups() -> Array[String]
 
-pub fn extract_doc_snippets(String) -> Array[DocSnippet]
+pub fn extended_food_kcals() -> Array[Int]
 
-pub fn find_rule(String) -> RuleSpec?
+pub fn extended_food_names() -> Array[String]
 
-pub fn harborcheck_example_snapshot() -> ProjectSnapshot
+pub fn extended_food_proteins() -> Array[Int]
 
-pub fn identity_consistency(SubmissionIdentity, Array[IdentityEvidence]) -> IdentityReport
+pub fn extended_food_units() -> Array[MeasureUnit]
 
-pub fn identity_json(IdentityReport) -> String
+pub fn food_catalog() -> Array[Ingredient]
 
-pub fn identity_markdown(IdentityReport) -> String
+pub fn has_enough(Quantity, Quantity) -> Bool
 
-pub fn parse_manifest(String) -> PackageManifest
+pub fn ingredient(String, String, Int, MeasureUnit, Int, Int, Int, Int, Int, allergens? : Array[String], tags? : Array[String]) -> Ingredient
 
-pub fn parse_snapshot_bundle(String) -> Array[NamedFile]
+pub fn ingredient_has_allergen(Ingredient, DietProfile) -> Bool
 
-pub fn release_checklist(ProjectSnapshot) -> String
+pub fn missing_count(Array[ShoppingLine]) -> Int
 
-pub fn resubmission_dossier(DossierProfile) -> DossierReport
+pub fn nutrition_add(Nutrition, Nutrition) -> Nutrition
 
-pub fn resubmission_dossier_markdown(DossierProfile) -> String
+pub fn plan_recipe(Recipe, Int, DietProfile, Array[PantryItem], Array[Substitution]) -> PantryPlan
 
-pub fn review_feedback_markdown(ReviewFeedback) -> String
+pub fn plan_score(PantryPlan) -> Int
 
-pub fn review_feedback_response(ReviewFeedback) -> ReviewResponse
+pub fn quantity_missing(Quantity, Quantity) -> Quantity
 
-pub fn risk_register_markdown(Array[DossierRisk]) -> String
+pub fn quantity_text(Quantity) -> String
 
-pub fn rule_catalog() -> Array[RuleSpec]
+pub fn recipe_card(Recipe) -> String
 
-pub fn rule_catalog_markdown() -> String
+pub fn rotation_plan(Recipe, Array[PantryItem]) -> Array[RotationLine]
 
-pub fn rules_for_kind(CheckKind) -> Array[RuleSpec]
+pub fn rotation_score(Array[RotationLine]) -> Int
 
-pub fn rules_markdown() -> String
+pub fn rotation_summary(Array[RotationLine]) -> String
 
-pub fn snapshot_from_bundle(String, project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
+pub fn same_measure_kind(Quantity, Quantity) -> Bool
 
-pub fn snapshot_from_files(Array[NamedFile], project_name? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> ProjectSnapshot
+pub fn scale_ingredient(Ingredient, Int, Int) -> Ingredient
 
-pub fn timeline_markdown(Array[DossierTimelineEvent]) -> String
+pub fn scale_nutrition(Nutrition, Int, Int) -> Nutrition
+
+pub fn scale_quantity(Quantity, Int, Int) -> Quantity
+
+pub fn scale_recipe(Recipe, Int) -> Recipe
+
+pub fn shopping_cost(Array[ShoppingLine]) -> Int
+
+pub fn shopping_csv(Array[ShoppingLine]) -> String
+
+pub fn shopping_list(Recipe, Array[PantryItem]) -> Array[ShoppingLine]
+
+pub fn subtract_quantity(Quantity, Quantity) -> Quantity
+
+pub fn total_cost(Recipe) -> Int
+
+pub fn total_nutrition(Recipe) -> Nutrition
+
+pub fn unit_kind(MeasureUnit) -> MeasureKind
+
+pub fn unit_text(MeasureUnit) -> String
+
+pub fn urgent_rotation_count(Array[RotationLine]) -> Int
+
+pub fn used_substitutions(Recipe, DietProfile, Array[Substitution]) -> Array[Substitution]
 
 // Errors
 
 // Types and methods
-pub(all) struct AuditMetrics {
-  pass_count : Int
-  warn_count : Int
-  fail_count : Int
-  command_count : Int
-  test_fixture_count : Int
-  example_count : Int
+pub(all) struct DietProfile {
+  avoid_allergens : Array[String]
+  prefer_tags : Array[String]
+  dislike_tags : Array[String]
+  max_total_cost_cents : Int
+  max_total_kcal : Int
+  min_total_protein_g : Int
 } derive(Eq, @debug.Debug)
+pub fn DietProfile::DietProfile(avoid_allergens? : Array[String], prefer_tags? : Array[String], dislike_tags? : Array[String], max_total_cost_cents? : Int, max_total_kcal? : Int, min_total_protein_g? : Int) -> Self
 
-pub(all) struct AuditReport {
-  project_name : String
-  score : Int
-  max_score : Int
-  verdict : String
-  package_name : String
-  repository : String
-  findings : Array[Finding]
-  metrics : AuditMetrics
-} derive(Eq, @debug.Debug)
-pub fn AuditReport::has_blockers(Self) -> Bool
-pub fn AuditReport::repair_steps(Self) -> Array[RepairStep]
-pub fn AuditReport::to_json(Self) -> String
-pub fn AuditReport::to_markdown(Self) -> String
-pub fn AuditReport::to_release_checklist(Self) -> String
-
-pub(all) struct BoundaryFinding {
-  id : String
-  severity : Severity
-  title : String
-  detail : String
-  action : String
-  evidence : String
-  penalty : Int
-} derive(Eq, @debug.Debug)
-
-pub(all) struct BoundaryItem {
-  id : String
-  claim : String
-  role : BoundaryRole
-  related_package : String
-  implementation : String
-  proof : String
-  reviewer_note : String
-} derive(Eq, @debug.Debug)
-pub fn BoundaryItem::BoundaryItem(id? : String, claim? : String, role? : BoundaryRole, related_package? : String, implementation? : String, proof? : String, reviewer_note? : String) -> Self
-
-pub(all) struct BoundaryMatrix {
-  project_title : String
-  package_name : String
-  repository : String
-  related_prior_work : String
-  repository_name_note : String
-  items : Array[BoundaryItem]
-} derive(Eq, @debug.Debug)
-pub fn BoundaryMatrix::BoundaryMatrix(project_title? : String, package_name? : String, repository? : String, related_prior_work? : String, repository_name_note? : String, items? : Array[BoundaryItem]) -> Self
-
-pub(all) struct BoundaryReport {
-  verdict : String
-  score : Int
-  duplicate_risk : String
-  new_contribution_count : Int
-  auxiliary_count : Int
-  related_count : Int
-  out_of_scope_count : Int
-  incomplete_new_count : Int
-  findings : Array[BoundaryFinding]
-} derive(Eq, @debug.Debug)
-pub fn BoundaryReport::to_markdown(Self, BoundaryMatrix) -> String
-
-pub(all) enum BoundaryRole {
-  RelatedPriorWork
-  AuxiliaryCompatibility
-  NewContribution
-  OutOfScope
-} derive(Eq, @debug.Debug)
-
-pub(all) enum CheckKind {
-  PackageConfig
-  Readme
-  ContinuousIntegration
-  Tests
-  Examples
-  Build
-  Mooncakes
-  GitTrace
-  License
-  Boundary
-  DocProof
-} derive(Eq, @debug.Debug)
-
-pub(all) struct DocProofReport {
-  snippet_count : Int
-  runnable_snippet_count : Int
-  source_count : Int
-  unclear_source_count : Int
-  license_issue_count : Int
-  verdict : String
-  snippets : Array[DocSnippet]
-  sources : Array[SourceEvidence]
-} derive(Eq, @debug.Debug)
-pub fn DocProofReport::to_markdown(Self) -> String
-
-pub(all) struct DocSnippet {
-  index : Int
-  language : String
-  body : String
-  runnable : Bool
-  label : String
-} derive(Eq, @debug.Debug)
-
-pub(all) struct DossierEvidence {
-  id : String
-  title : String
-  source : String
-  proof_path : String
-  summary : String
-  required : Bool
-  complete : Bool
-} derive(Eq, @debug.Debug)
-pub fn DossierEvidence::DossierEvidence(id? : String, title? : String, source? : String, proof_path? : String, summary? : String, required? : Bool, complete? : Bool) -> Self
-
-pub(all) struct DossierFinding {
-  id : String
-  severity : Severity
-  title : String
-  detail : String
-  action : String
-  evidence : String
-  penalty : Int
-} derive(Eq, @debug.Debug)
-
-pub(all) struct DossierProfile {
-  applicant : String
-  contact : String
-  project_title : String
-  package_name : String
-  repository : String
-  deadline : String
-  review_notice : String
-  relation_statement : String
-  evidence : Array[DossierEvidence]
-  timeline : Array[DossierTimelineEvent]
-  risks : Array[DossierRisk]
-} derive(Eq, @debug.Debug)
-pub fn DossierProfile::DossierProfile(applicant? : String, contact? : String, project_title? : String, package_name? : String, repository? : String, deadline? : String, review_notice? : String, relation_statement? : String, evidence? : Array[DossierEvidence], timeline? : Array[DossierTimelineEvent], risks? : Array[DossierRisk]) -> Self
-
-pub(all) struct DossierReport {
-  verdict : String
-  score : Int
-  ready : Bool
-  evidence_count : Int
-  complete_evidence_count : Int
-  missing_required_count : Int
-  unresolved_risk_count : Int
-  timeline_count : Int
-  action_count : Int
-  sections : Array[DossierSection]
-  actions : Array[String]
-  findings : Array[DossierFinding]
-} derive(Eq, @debug.Debug)
-pub fn DossierReport::to_markdown(Self, DossierProfile) -> String
-
-pub(all) struct DossierRisk {
-  id : String
-  title : String
-  level : String
-  mitigation : String
-  resolved : Bool
-} derive(Eq, @debug.Debug)
-pub fn DossierRisk::DossierRisk(id? : String, title? : String, level? : String, mitigation? : String, resolved? : Bool) -> Self
-
-pub(all) struct DossierSection {
-  title : String
-  body : String
-  evidence_ids : Array[String]
-} derive(Eq, @debug.Debug)
-pub fn DossierSection::DossierSection(title? : String, body? : String, evidence_ids? : Array[String]) -> Self
-
-pub(all) struct DossierTimelineEvent {
-  date : String
-  actor : String
-  action : String
-  evidence_id : String
-} derive(Eq, @debug.Debug)
-pub fn DossierTimelineEvent::DossierTimelineEvent(date? : String, actor? : String, action? : String, evidence_id? : String) -> Self
-
-pub(all) struct ExtensionEvidence {
-  feature : String
-  implementation : String
-  proof : String
-  value : String
-  implemented : Bool
-} derive(Eq, @debug.Debug)
-pub fn ExtensionEvidence::ExtensionEvidence(feature? : String, implementation? : String, proof? : String, value? : String, implemented? : Bool) -> Self
-
-pub(all) struct Finding {
-  id : String
-  kind : CheckKind
-  severity : Severity
-  title : String
-  detail : String
-  repair : String
-  evidence : String
-  penalty : Int
-} derive(Eq, @debug.Debug)
-
-pub(all) struct IdentityEvidence {
-  key : String
-  value : String
-  source : String
-  note : String
-} derive(Eq, @debug.Debug)
-pub fn IdentityEvidence::IdentityEvidence(key? : String, value? : String, source? : String, note? : String) -> Self
-
-pub(all) struct IdentityFinding {
-  id : String
-  severity : Severity
-  title : String
-  expected : String
-  actual : String
-  source : String
-  detail : String
-} derive(Eq, @debug.Debug)
-
-pub(all) struct IdentityReport {
-  canonical : SubmissionIdentity
-  evidence : Array[IdentityEvidence]
-  findings : Array[IdentityFinding]
-  score : Int
-  verdict : String
-} derive(Eq, @debug.Debug)
-pub fn IdentityReport::has_mismatch(Self) -> Bool
-pub fn IdentityReport::to_json(Self) -> String
-pub fn IdentityReport::to_markdown(Self) -> String
-
-pub(all) struct NamedFile {
-  path : String
-  content : String
-} derive(Eq, @debug.Debug)
-
-pub(all) struct PackageManifest {
-  module_name : String
-  version : String
-  readme : String
-  repository : String
-  license : String
-  description : String
-  owner : String
-  package_name : String
-  has_valid_name : Bool
-  has_semver : Bool
-} derive(Eq, @debug.Debug)
-
-pub(all) struct PriorWork {
-  package_name : String
-  version : String
-  repository : String
-  license : String
-  overlap : String
-  relation : String
-} derive(Eq, @debug.Debug)
-pub fn PriorWork::PriorWork(package_name? : String, version? : String, repository? : String, license? : String, overlap? : String, relation? : String) -> Self
-
-pub(all) struct ProjectSnapshot {
+pub(all) struct Ingredient {
   name : String
-  moon_mod : String
-  readme : String
-  ci_workflow : String
-  license_text : String
-  examples : Array[String]
-  tests : Array[String]
-  commands : Array[String]
-  changelog : String
-  design_notes : String
-  issue_notes : String
-  commit_count : Int
-  repository_public : Bool
-  mooncakes_published : Bool
-  mooncakes_owner : String
-  mooncakes_package : String
+  group : String
+  quantity : Quantity
+  nutrition : Nutrition
+  cost_cents : Int
+  allergens : Array[String]
+  tags : Array[String]
 } derive(Eq, @debug.Debug)
-pub fn ProjectSnapshot::ProjectSnapshot(name? : String, moon_mod? : String, readme? : String, ci_workflow? : String, license_text? : String, examples? : Array[String], tests? : Array[String], commands? : Array[String], changelog? : String, design_notes? : String, issue_notes? : String, commit_count? : Int, repository_public? : Bool, mooncakes_published? : Bool, mooncakes_owner? : String, mooncakes_package? : String) -> Self
+pub fn Ingredient::Ingredient(name? : String, group? : String, quantity? : Quantity, nutrition? : Nutrition, cost_cents? : Int, allergens? : Array[String], tags? : Array[String]) -> Self
 
-pub(all) struct RepairStep {
-  id : String
-  kind : CheckKind
-  severity : Severity
-  title : String
-  action : String
-  blocking : Bool
+pub(all) enum MeasureKind {
+  Mass
+  Volume
+  Count
 } derive(Eq, @debug.Debug)
 
-pub(all) struct ReviewFeedback {
-  project_title : String
-  applicant_package : String
-  repository : String
-  notice : String
-  prior_work : Array[PriorWork]
-  relation_statement : String
-  extension_evidence : Array[ExtensionEvidence]
-  resubmit_deadline : String
-} derive(Eq, @debug.Debug)
-pub fn ReviewFeedback::ReviewFeedback(project_title? : String, applicant_package? : String, repository? : String, notice? : String, prior_work? : Array[PriorWork], relation_statement? : String, extension_evidence? : Array[ExtensionEvidence], resubmit_deadline? : String) -> Self
-
-pub(all) struct ReviewFinding {
-  id : String
-  severity : Severity
-  title : String
-  detail : String
-  action : String
-  evidence : String
-  penalty : Int
+pub(all) enum MeasureUnit {
+  Gram
+  Kilogram
+  Milliliter
+  Liter
+  Teaspoon
+  Tablespoon
+  Cup
+  Piece
+  Slice
+  Pinch
 } derive(Eq, @debug.Debug)
 
-pub(all) struct ReviewResponse {
-  verdict : String
-  score : Int
-  ready_to_resubmit : Bool
-  overlap_risk : String
-  prior_count : Int
-  implemented_extension_count : Int
-  findings : Array[ReviewFinding]
+pub(all) struct Nutrition {
+  kcal : Int
+  protein_g : Int
+  fat_g : Int
+  carb_g : Int
+  fiber_g : Int
+  sodium_mg : Int
 } derive(Eq, @debug.Debug)
-pub fn ReviewResponse::to_markdown(Self, ReviewFeedback) -> String
+pub fn Nutrition::Nutrition(kcal? : Int, protein_g? : Int, fat_g? : Int, carb_g? : Int, fiber_g? : Int, sodium_mg? : Int) -> Self
 
-pub(all) struct RuleSpec {
-  id : String
-  kind : CheckKind
-  default_severity : Severity
-  title : String
-  evidence_hint : String
-  repair_hint : String
-  penalty : Int
-} derive(Eq, @debug.Debug)
-
-pub(all) enum Severity {
-  Pass
-  Warn
-  Fail
-} derive(Eq, @debug.Debug)
-
-pub(all) struct SourceEvidence {
+pub(all) struct PantryItem {
   name : String
-  kind : SourceKind
-  source_url : String
-  license : String
-  note : String
+  quantity : Quantity
+  expires_in_days : Int
+  opened : Bool
+  preferred : Bool
 } derive(Eq, @debug.Debug)
-pub fn SourceEvidence::SourceEvidence(name? : String, kind? : SourceKind, source_url? : String, license? : String, note? : String) -> Self
+pub fn PantryItem::PantryItem(name? : String, quantity? : Quantity, expires_in_days? : Int, opened? : Bool, preferred? : Bool) -> Self
 
-pub(all) enum SourceKind {
-  OwnedCode
-  ThirdPartyCode
-  Dataset
-  Asset
-  GeneratedText
+pub(all) struct PantryPlan {
+  verdict : String
+  recipe_title : String
+  servings : Int
+  total_cost_cents : Int
+  total_kcal : Int
+  total_protein_g : Int
+  allergen_hit_count : Int
+  missing_count : Int
+  substitution_count : Int
+  shopping : Array[ShoppingLine]
+  substitutions : Array[Substitution]
+  warnings : Array[PantryWarning]
 } derive(Eq, @debug.Debug)
+pub fn PantryPlan::PantryPlan(verdict? : String, recipe_title? : String, servings? : Int, total_cost_cents? : Int, total_kcal? : Int, total_protein_g? : Int, allergen_hit_count? : Int, missing_count? : Int, substitution_count? : Int, shopping? : Array[ShoppingLine], substitutions? : Array[Substitution], warnings? : Array[PantryWarning]) -> Self
+pub fn PantryPlan::summary(Self) -> String
+pub fn PantryPlan::to_markdown(Self) -> String
 
-pub(all) struct SubmissionIdentity {
-  applicant_name : String
-  phone : String
-  email : String
-  github_owner : String
-  repository_name : String
-  mooncakes_owner : String
-  package_name : String
+pub(all) struct PantryWarning {
+  code : String
+  message : String
+  severity : String
 } derive(Eq, @debug.Debug)
-pub fn SubmissionIdentity::SubmissionIdentity(applicant_name? : String, phone? : String, email? : String, github_owner? : String, repository_name? : String, mooncakes_owner? : String, package_name? : String) -> Self
+pub fn PantryWarning::PantryWarning(code? : String, message? : String, severity? : String) -> Self
+
+pub(all) struct Quantity {
+  amount : Int
+  unit : MeasureUnit
+} derive(Eq, @debug.Debug)
+pub fn Quantity::Quantity(amount? : Int, unit? : MeasureUnit) -> Self
+
+pub(all) struct Recipe {
+  title : String
+  servings : Int
+  ingredients : Array[Ingredient]
+  steps : Array[String]
+  notes : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn Recipe::Recipe(title? : String, servings? : Int, ingredients? : Array[Ingredient], steps? : Array[String], notes? : Array[String]) -> Self
+
+pub(all) struct RotationLine {
+  name : String
+  required : Quantity
+  available : Quantity
+  use_first : Quantity
+  buy : Quantity
+  priority : Int
+  reason : String
+} derive(Eq, @debug.Debug)
+pub fn RotationLine::RotationLine(name? : String, required? : Quantity, available? : Quantity, use_first? : Quantity, buy? : Quantity, priority? : Int, reason? : String) -> Self
+
+pub(all) struct ShoppingLine {
+  name : String
+  needed : Quantity
+  available : Quantity
+  buy : Quantity
+  estimated_cost_cents : Int
+} derive(Eq, @debug.Debug)
+pub fn ShoppingLine::ShoppingLine(name? : String, needed? : Quantity, available? : Quantity, buy? : Quantity, estimated_cost_cents? : Int) -> Self
+
+pub(all) struct Substitution {
+  source : String
+  target : Ingredient
+  ratio_percent : Int
+  reason : String
+  removes_allergens : Array[String]
+  adds_tags : Array[String]
+} derive(Eq, @debug.Debug)
+pub fn Substitution::Substitution(source? : String, target? : Ingredient, ratio_percent? : Int, reason? : String, removes_allergens? : Array[String], adds_tags? : Array[String]) -> Self
 
 // Type aliases
 

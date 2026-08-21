@@ -1,5 +1,5 @@
 import {
-  "WB-ai-nb/reviewproof-kit" @reviewproof,
+  "WB-ai-nb/pantrycalc",
 }
 
 pkgtype(kind: "executable")

@@ -9,9 +9,9 @@
 //   "moonbitlang/x@0.4.6",
 // }
 
-name = "WB-ai-nb/reviewproof-kit"
+name = "WB-ai-nb/pantrycalc"
 
-version = "0.3.1"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -19,8 +19,8 @@ repository = "https://github.com/WB-ai-nb/harborcheck.git"
 
 license = "MIT"
 
-keywords = [ "review", "resubmission", "provenance", "license", "mooncakes" ]
+keywords = [ "recipe", "pantry", "nutrition", "allergen", "shopping" ]
 
 preferred_target = "wasm"
 
-description = "MoonBit-native review feedback, overlap disclosure and resubmission proof toolkit"
+description = "MoonBit-native recipe scaling, allergen-safe substitution and pantry shopping planner"

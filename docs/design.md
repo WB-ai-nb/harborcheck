@@ -1,44 +1,59 @@
-# ReviewProof Design
+# PantryCalc Design
 
 ## Goal
 
-ReviewProof turns review feedback and resubmission evidence into deterministic MoonBit data checks. The library is intentionally pure: it does not read files, call GitHub, call Mooncakes or shell out to `moon`. This keeps the core reusable in CLI tools, CI jobs, web pages and tests.
+PantryCalc models a practical cooking workflow: choose a recipe, scale it to the desired servings, remove avoidable allergens, compare it with pantry stock, decide what to buy and decide which opened or expiring items should be used first.
 
-The 0.2.0 design responds to the initial-review overlap notice by making related prior work a first-class data model instead of hiding it in prose. The 0.3.0 design adds a second boundary for evidence dossiers, so the corrected submission can show not only what changed but also where the proof lives, when it was corrected and which risks are closed. The 0.3.1 design adds a non-duplication boundary matrix to separate old overlap, auxiliary compatibility, new ReviewProof contributions and explicit out-of-scope claims.
+The core is deliberately pure MoonBit. It does not read files, call GitHub, call Mooncakes, scrape recipes or execute shell commands. External apps can collect user input and pass structured values into the library.
 
-## Core Boundary
+## Boundaries
 
-The primary correction boundary is `review_feedback_response(feedback)`. The acceptance-facing dossier boundary is `resubmission_dossier(profile)`. The anti-duplication boundary is `boundary_matrix_report(matrix)`.
+PantryCalc owns:
 
-External adapters provide review notices, Mooncakes package records, Markdown text and source records. ReviewProof is responsible for:
+- measurement categories and unit conversion;
+- recipe scaling;
+- allergen detection and safe substitution;
+- pantry inventory gap calculation;
+- shopping list cost estimation;
+- expiry and diet warnings;
+- pantry rotation summaries;
+- Markdown and CSV text export;
+- deterministic sample data for tests and examples.
 
-- recording related prior work and overlap scope;
-- checking whether the relation statement names the similar package;
-- checking whether enough implemented differentiators are supported by files or tests;
-- generating a reviewer-facing correction brief;
-- generating a resubmission evidence dossier with required proof, timeline and risk closure;
-- generating a non-duplication matrix that explains the retained repository name and the corrected project boundary;
-- extracting fenced code blocks as auxiliary evidence;
-- checking source and license evidence as auxiliary evidence;
-- validating a project snapshot against acceptance-oriented rules;
-- exporting Markdown and JSON summaries.
+PantryCalc does not own:
 
-## Data Model
+- medical diagnosis or nutrition advice;
+- live grocery prices;
+- barcode scanning;
+- online recipe scraping;
+- user authentication;
+- contest review, CI review or README audit workflows.
 
-- `PriorWork`: similar package, version, repository, license, overlap and relation.
-- `ExtensionEvidence`: feature, implementation, proof, value and completed state.
-- `ReviewFeedback`: the raw review notice plus prior-work and extension evidence.
-- `ReviewResponse`: verdict, score, risk level and findings.
-- `DossierProfile`: applicant, package, review notice, evidence matrix, correction timeline and risk register.
-- `DossierReport`: dossier verdict, score, missing evidence count, unresolved risk count, sections, actions and findings.
-- `BoundaryMatrix`: prior-work disclosure, repository-name note and role-labeled capability rows.
-- `BoundaryReport`: duplicate-risk verdict, contribution counts and boundary findings.
-- `ProjectSnapshot`, `DocProofReport` and `IdentityReport`: supporting evidence for README, release and identity checks.
+## Module Layout
 
-## Why not a generic parser
+- `model.mbt`: shared data types and small helpers.
+- `quantity.mbt`: arithmetic for quantities, servings, nutrition and cost.
+- `planner.mbt`: substitutions, shopping lines, warnings, verdicts and scores.
+- `rotation.mbt`: expiry-aware pantry rotation.
+- `report.mbt`: Markdown, CSV and compact CLI summaries.
+- `sample.mbt`: practical fixtures and a 40 item food catalog.
+- `extended_catalog.mbt`: 1440 structured ingredient records.
+- `pantrycalc_test.mbt`: public API behavior tests.
+- `pantrycalc_wbtest.mbt`: helper-level tests.
 
-The project does not try to be a complete Markdown parser, command executor or package search engine. Those are broad and unsafe surfaces. ReviewProof focuses on the subset needed to prove that MoonBit resubmission materials are honest, testable and reviewable.
+## Data Flow
 
-## Differentiation
+1. `scale_recipe` adjusts quantities, nutrition and cost to target servings.
+2. `used_substitutions` and `adapt_recipe` apply allergen-safe substitutions.
+3. `shopping_list` compares adapted ingredients with pantry stock.
+4. `plan_recipe` combines shopping, warnings, totals and verdict.
+5. `rotation_plan` produces expiry-aware use-first recommendations.
+6. Report functions export the results for CLI, README examples or apps.
 
-Release-oriented tools usually automate versioning, publishing, repository inspection or package readiness scoring. README proof tools usually inspect documentation snippets and source records. ReviewProof is narrower in a different direction: it models review-feedback correction, overlap disclosure, implemented differentiator evidence and resubmission dossier proof, then keeps README, identity and release checklist checks as supporting evidence.
+## Design Choices
+
+The package keeps units simple and explicit. Cross-kind conversion returns the original quantity instead of inventing unsafe assumptions such as converting grams to milliliters.
+
+Substitution is deterministic. A substitution only applies when the source ingredient matches and the target does not contain blocked allergens.
+
+Rotation is separate from shopping. A user may have enough stock but still need to use an opened or expiring ingredient first; keeping this as a separate module makes the feature reusable.

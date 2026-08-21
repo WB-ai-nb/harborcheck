@@ -1,44 +1,30 @@
-# Research Notes
+# Research And Differentiation
 
-Date: 2026-08-20
+## Local And Thread Check
 
-## Mooncakes Search
+Before rebuilding the project, nearby Codex task summaries were checked to avoid repeating the same topic family. Other active MoonBit projects include directions such as route planning, transaction failure drills, proof/spec tooling, tap trails, layout/weaving tools, HTTP security headers and review-material helpers. PantryCalc deliberately avoids those areas.
 
-Checked Mooncakes package manifests for the project and the overlap target named in the initial-review notice.
+## Public Name Check
 
-- The short keyword `harborcheck` is not unique on Mooncakes.
-- The official review notice identified `EJJ-ai-nb/harborcheck@0.1.2` as highly overlapping with the old HarborCheck submission.
-- `EJJ-ai-nb/harborcheck` is treated as related prior work and disclosed in README, SUBMISSION and `docs/review-response.md`.
-- New package name selected for the corrected scope: `WB-ai-nb/reviewproof-kit`.
-- Version 0.3.0 expands the corrected scope with a MoonBit-native resubmission dossier model rather than returning to the old same-scope checklist.
-- Version 0.3.1 adds a non-duplication boundary matrix so the retained `harborcheck` repository path cannot be mistaken for the old project scope.
+Searches for MoonBit PantryCalc and Mooncakes PantryCalc did not show an existing MoonBit package with the same name and food-inventory planning scope. This is not a legal trademark search, but it is enough to reduce obvious contest duplicate risk.
 
-## Related Prior Work
+## Difference From The Rejected Direction
 
-- Package: `EJJ-ai-nb/harborcheck`
-- Repository: `https://github.com/EJJ-ai-nb/harborcheck.git`
-- License: MIT
-- Overlap scope: README example verification, provenance notes and Mooncakes release checklist ideas.
+The rejected direction was about review feedback, correction evidence and overlap explanation. PantryCalc does none of that. Its main entities are recipes, ingredients, quantities, allergens, substitutions, pantry stock, shopping lines and rotation warnings.
 
-This project does not claim the overlapping HarborCheck-style checklist as the new contribution.
+Explicitly out of scope:
 
-## Differentiation
+- reviewer feedback parsing;
+- initial-review correction reports;
+- novelty matrices;
+- README or CI acceptance audits;
+- project submission scoring;
+- automated contest form filling.
 
-ReviewProof is not a general release automation CLI, package publisher, repository crawler, TOML parser, YAML parser, full Markdown parser or another same-scope HarborCheck clone.
+## Practical Value
 
-ReviewProof now focuses on one primary boundary: review-feedback correction and resubmission proof for MoonBit hackathon packages. It validates evidence that is easy to miss after an initial rejection:
+The project solves a real repeated problem: a recipe is rarely cooked exactly as written. People change servings, avoid allergens, check what is already at home, use expiring ingredients first and then buy only the gap. PantryCalc turns that workflow into a MoonBit library with tests and examples.
 
-- related prior-work disclosure;
-- overlap scope and license statement;
-- relation statement between this project and the similar package;
-- implemented differentiators with code, tests and documentation evidence;
-- reviewer-facing Markdown correction brief;
-- resubmission evidence dossier with proof paths, timeline events and risk closure;
-- non-duplication matrix that separates overlap, auxiliary compatibility, new contribution and out-of-scope rows;
-- auxiliary README example, identity and Mooncakes evidence.
+## Maintenance Value
 
-This keeps ReviewProof complementary to packages that inspect README examples or package release materials. The reusable value is in proving that a resubmission has handled overlap feedback honestly and concretely.
-
-## Naming Decision
-
-The public package name `WB-ai-nb/reviewproof-kit` is used for the corrected submission. The GitHub repository remains `WB-ai-nb/harborcheck` because it already contains the traceable development history, but the README, proposal, Mooncakes package name and public API now make the corrected ReviewProof boundary explicit.
+Future versions can add aliases, localization, JSON import/export, more unit systems, budget optimization, weekly menus and larger fixture generation. The current public API already gives a stable base for those extensions.
